@@ -26,38 +26,6 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Goudkleurig hert met WHISKYJACCO en Today&#x27;s rain is tomorrow&#x27;s whisky">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-/* Top als fles-etiketten (gekozen 10 oktober 2026, variant C uit het testvoorbeeld) */
-/* Ruimte rondom de etiketten: boven, opzij en onder 20 px (main.wrap heeft al 4 px boven en 20 px opzij) */
-main.wrap { padding-bottom: 30px; }
-/* Altijd één kolom: de etiketten staan onder elkaar, ook op een breed scherm */
-.etiketten { list-style: none; margin: 25px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-/* Kleurverloop zoals de kop van de site: linksboven licht, rechtsonder warm amber (verloop 3, gekozen 10 oktober 2026) */
-/* Vintage rand met kleine ingesneden hoeken (sinds 10 oktober 2026, "rand 1" uit het testvoorbeeld).
-   Vlak, dikke buitenlijn en dunne binnenlijn zijn één SVG die op de maat van het etiket wordt getekend (zie het script),
-   zodat de hoeken altijd even groot blijven. Lukt het script niet, dan blijft de lichte achtergrond hieronder staan. */
-.etiket { position: relative; border-radius: 6px; background: linear-gradient(135deg, #FFF3DC 0%, #FBE2B4 55%, #F4CC8A 100%); }
-.etiket.getekend { background: none; }
-.etiket > svg.vorm { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 12px rgba(120,60,10,.14)); pointer-events: none; }
-.etiket .rand { position: relative; padding: 30px 26px 26px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-/* Bovenregel: soort, hert, land. Soort en land even breed, zodat het hert precies in het midden staat */
-.etiket .boven { align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--bar); }
-.etiket .boven > span:first-child { text-align: right; }
-.etiket .boven > span:last-child { text-align: left; }
-.etiket .hert { width: 28px; height: 28px; background: url(assets/hert-goud-2048-vierkant.png) center / contain no-repeat; }
-/* Naam in regels: Merk 24 px, Merk 2 20 px, Merk 3 16 px, uit de kolommen in de sheet (een te lange regel loopt door op de volgende) */
-.etiket .nm { font-family: var(--display); font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--ink); text-wrap: balance; display: flex; flex-direction: column; align-items: center; gap: 3px; }
-.etiket .nm > span { display: block; line-height: 1.1; }
-/* De naam linkt naar de detailpagina (sinds 24 oktober 2026): geen onderstreping, bij aanwijzen amber, zoals de namen elders */
-.etiket a.nm { text-decoration: none; transition: color .15s; }
-@media (hover: hover) { .etiket a.nm:hover { color: var(--amber); } }
-.etiket .nm .merk { font-size: 24px; }
-.etiket .nm .lft { font-size: 20px; }
-.etiket .nm .rest { font-size: 16px; }
-.etiket .lijn { width: 160px; height: 2px; background: var(--schaal); border-radius: 1px; }
-.etiket .klein { font-size: 13px; color: var(--muted); letter-spacing: .04em; }
-</style>
-
 </head>
 <body>
 <div class="topnav" id="topnav">
@@ -77,9 +45,7 @@ main.wrap { padding-bottom: 30px; }
 <!-- Geen zichtbare titel en ondertitel meer (sinds 12 oktober 2026): alleen voor schermlezers -->
 <h1 class="sr">Top</h1>
 <p class="sr" id="sub"></p>
-<main class="wrap">
-  <ul class="etiketten" id="lijst"></ul>
-</main>
+<main class="wrap" id="lijst"></main>
 
 <footer class="site-foot"><div class="wrap"><span class="voet-merk">WhiskyJacco © Jacco van der Vliet</span></div></footer>
 <script src="assets/data.js?v=2026-10-25-1010"></script>
@@ -87,68 +53,23 @@ main.wrap { padding-bottom: 30px; }
 <script src="assets/wj.js?v=2026-10-25-1010"></script>
 <script>
 wjKlaar.then(function (WJ) {
-  const { whiskys, esc } = WJ;
-  // Op volgorde geproefd, de laatst geproefde topper bovenaan
+  const { whiskys, esc, regel, slug } = WJ;
+  // Top als lijst in groepen per regio, zoals Collectie (sinds 17 december 2026; daarvoor fles-etiketten, 10 oktober 2026).
+  // Groep = de regio bij een Schotse whisky, anders het land (een Schotse whisky zonder regio: "Schotland").
+  // Grootste groep boven (bij gelijk aantal op alfabet); binnen een groep de laatst geproefde boven.
+  // Elke groep heeft een anker: top.html#speyside, #islay, #japan …
+  // De regio blijft ook in de gegevensregel staan; het label Top niet (dat zegt hier niets).
   const top = whiskys.filter(w => w.tags.includes("Top")).sort((a, b) => b.nr - a.nr);
   document.getElementById("sub").textContent = `${top.length} ${top.length === 1 ? "winnaar" : "winnaars"} · ${whiskys.length} ${whiskys.length === 1 ? "keuze" : "keuzes"}`; // keuzes = alle geproefde whisky's
-  const MEERWOORD = ["Johnnie Walker", "Jack Daniel's", "Glen Scotia", "Glen Deveron", "Glen Garioch", "Glen Keith", "Glen Talloch", "Glen Turner",
-    "Big Peat", "Isle Of Skye", "Rock Island", "Four Roses", "Buffalo Trace", "Maker's Mark", "Woodford Reserve", "Jim Beam", "Chivas Regal",
-    "Monkey Shoulder", "Old Pulteney", "Ben Nevis", "Ben Bracken", "Canadian Club", "Famous Grouse", "Lone Hawthorn", "Bad Na H-Achlaise",
-    "Cù Bòcan", "Milk & Honey", "Great Glen", "Mac Spey", "Black Ram", "Three Ships", "Highland Park", "Port Askaig", "Elements Of Islay",
-    "Loch Lomond", "Pig's Nose", "Timorous Beastie", "Canny Beat", "Old St. Andrews", "Three Scottish Brothers", "Meikle Tòir", "Frysk Hynder",
-    "Gouden Carolus", "Blair Athol", "Kingston Reserve", "Amrita Mumbay", "Glasgow 1770", "Maison Lacroix", "Singleton Of Dufftown", "Temple Bar", "Eagle Rare"];
-  // Regels op het etiket (sinds 24 oktober 2026): Merk, Merk 2 en Merk 3 uit de sheet; een lege kolom valt weg.
-  // Is Merk leeg (nieuwe whisky), dan zoals eerst uit de naam: merk (MEERWOORD of eerste woord), leeftijd, rest.
-  function etiketNaam(w) {
-    if (w.merk) return [["merk", w.merk], ["lft", w.merk2], ["rest", w.merk3]].filter(([, r]) => r)
-      .map(([k, r]) => `<span class="${k}">${esc(r)}</span>`).join("");
-    const naam = w.toon, the = /^the\s+/i.test(naam), z = naam.replace(/^the\s+/i, "");
-    const m = MEERWOORD.find(x => z.toLowerCase() === x.toLowerCase() || z.toLowerCase().startsWith(x.toLowerCase() + " ")) || z.split(" ")[0];
-    let rest = z.slice(m.length).trim();
-    const merk = (the ? naam.slice(0, naam.length - z.length) : "") + z.slice(0, m.length);
-    const lft = rest.match(/^(\d+\s+Years?)\b\s*/i);
-    const regels = [["merk", merk]];
-    if (lft) { regels.push(["lft", lft[1]]); rest = rest.slice(lft[0].length).trim(); }
-    if (rest) regels.push(["rest", rest]);
-    return regels.map(([k, r]) => `<span class="${k}">${esc(r)}</span>`).join("");
-  }
-  // Geen labels op het etiket (10 oktober 2026): vintage, oplage en Diageo-jaartal staan in de regel onder de naam
-  document.getElementById("lijst").innerHTML = top.map(w => `<li class="etiket"><svg class="vorm" aria-hidden="true"></svg><div class="rand">
-      <span class="boven"><span>${esc(w.soort)}</span><span class="hert" aria-hidden="true"></span><span>${esc(w.land)}</span></span>
-      <a class="nm" href="whisky.html#${w.nr}">${etiketNaam(w)}</a>
-      <span class="lijn" aria-hidden="true"></span>
-      <span class="klein">${WJ.abvText(w.abv)} vol${w.vintage ? ` · gedistilleerd ${w.vintage}` : ""}${w.oplage ? ` · ${WJ.duizend(w.oplage)} flessen` : ""}${w.sr ? ` · Diageo ${w.sr}` : ""}</span>
-      <span class="klein">Geproefd als #${w.nr}</span>
-    </div></li>`).join("");
-
-  // Vintage rand: vlak met kleurverloop, dikke buitenlijn (3 px binnen de rand) en dunne binnenlijn (9 px binnen de rand).
-  // Elke hoek is een kwartcirkel naar binnen (straal 14 px aan de buitenkant); de lijnen lopen evenwijdig mee.
-  const HOEK = 14;
-  function vorm(W, H, d) {
-    const R = HOEK + d, k = Math.sqrt(R * R - d * d), A = (x, y) => ` A${R} ${R} 0 0 0 ${x} ${y}`;
-    return `M${k} ${d} L${W - k} ${d}${A(W - d, k)} L${W - d} ${H - k}${A(W - k, H - d)} L${k} ${H - d}${A(d, H - k)} L${d} ${k}${A(k, d)} Z`;
-  }
-  function teken(el) {
-    const W = el.offsetWidth, H = el.offsetHeight;
-    if (!W || !H) return;
-    const id = "v" + Math.random().toString(36).slice(2, 8);
-    el.querySelector("svg.vorm").innerHTML = `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="${H}">
-        <stop offset="0" stop-color="#FFF3DC"/><stop offset=".55" stop-color="#FBE2B4"/><stop offset="1" stop-color="#F4CC8A"/></linearGradient></defs>
-      <path d="${vorm(W, H, 0)}" fill="url(#${id})"/>
-      <path d="${vorm(W, H, 3)}" fill="none" stroke="#A85E1A" stroke-width="1.6"/>
-      <path d="${vorm(W, H, 9)}" fill="none" stroke="#A85E1A" stroke-width="1"/>`;
-    el.classList.add("getekend");
-  }
-  const etiketten = [...document.querySelectorAll(".etiket")];
-  etiketten.forEach(teken);
-  if (window.ResizeObserver) { const ro = new ResizeObserver(es => es.forEach(e => teken(e.target))); etiketten.forEach(el => ro.observe(el)); }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => etiketten.forEach(teken));
-  // Ook opnieuw tekenen als de pagina pas later zichtbaar wordt (achtergrondtabblad), na draaien of na terugkeren
-  const allemaal = () => etiketten.forEach(teken);
-  window.addEventListener("resize", allemaal);
-  window.addEventListener("pageshow", allemaal);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) allemaal(); });
-  window.addEventListener("load", allemaal);
+  const groepVan = w => w.land === "Schotland" ? (w.regio || "Schotland") : w.land;
+  const groepen = new Map();
+  top.forEach(w => { const g = groepVan(w); if (!groepen.has(g)) groepen.set(g, []); groepen.get(g).push(w); });
+  document.getElementById("lijst").innerHTML = [...groepen]
+    .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], "nl"))
+    .map(([g, ws]) => `<section class="group" id="${slug(g)}">
+      <h2><span class="l">${esc(g)}</span><span class="n">${ws.length} ${ws.length === 1 ? "whisky" : "whisky's"}</span></h2>
+      <ul class="wl">${ws.map(w => regel(w, { zonder: ["Top"] })).join("")}</ul>
+    </section>`).join("");
 });
 </script>
 
