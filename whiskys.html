@@ -401,6 +401,7 @@ window.addEventListener("resize", () => { zetBalkHoogte(); markeerActief(); });
 //   #land-japan    sorteert op land (oplopend) en springt naar Japan (vroeger: alleen Japan tonen)
 //   #leeftijd-af   sorteert op leeftijd, aflopend (zonder leeftijd blijft onderaan)
 //   #leeftijd-12   idem, en springt naar 12 jaar
+//   #leeftijd-zonder  idem, en springt naar Zonder leeftijd
 //   #abv-af        sorteert op ABV, aflopend
 //   #abv-43        idem, en springt naar 43%
 let springNaar = null;
@@ -410,8 +411,10 @@ function leesAnker() {
   if (SORTS[h]) { state.sort = h; state.oplopend = !SORTS[h].standaardAflopend; }
   else if (LABELS.some(l => l.key === h)) state.labels.add(h);
   else if (h.startsWith("land-")) { state.sort = "land"; state.oplopend = true; springNaar = h.slice(5); }
-  else if (/^(leeftijd|abv)-(af|\d+)$/.test(h)) {
-    const [, s, d] = h.match(/^(leeftijd|abv)-(af|\d+)$/);
+  else if (/^(leeftijd|abv)-(af|\d+)$/.test(h) || h === "leeftijd-zonder") {
+    // #leeftijd-zonder (sinds 18 december 2026, vanaf de strook bij Leeftijd op Home): leeftijd aflopend en springen naar
+    // Zonder leeftijd (groep "NAS")
+    const [, s, d] = h === "leeftijd-zonder" ? [h, "leeftijd", "nas"] : h.match(/^(leeftijd|abv)-(af|\d+)$/);
     state.sort = s; state.oplopend = false; springNaar = d === "af" ? null : d;
   }
   else if (h.startsWith("zoek-")) { state.q = h.slice(5).replace(/-/g, " "); $("zoek").value = state.q; }

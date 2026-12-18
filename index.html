@@ -86,7 +86,8 @@ main.wrap { padding-bottom: 14.5px; }   /* 29 px zichtbaar van de onderkant van 
 .grafiekblok h3 { margin-bottom: 10px; }
 
 .stapel { display: flex; height: 40px; border-radius: 8px; overflow: hidden; gap: 2px; }
-.stapel a { min-width: 3px; display: block; transition: filter .15s; }
+/* Elk stuk minstens 6 px breed (sinds 18 december 2026; was 3), zodat ook een soort met 1 whisky te zien en aan te tikken is */
+.stapel a { min-width: 6px; display: block; transition: filter .15s; }
 /* Bij aanwijzen: 10% lichter, zonder randje, net als de kolommen bij Leeftijd en ABV, de ring bij Land en de blokjes
    in de legenda (sinds 11 oktober 2026, 18:40; daarvoor 12% lichter met een donker randje) */
 .stapel a:hover, .stapel a:focus-visible { filter: brightness(1.1); }
@@ -150,10 +151,25 @@ main.wrap { padding-bottom: 14.5px; }   /* 29 px zichtbaar van de onderkant van 
 .cijfers b { color: var(--ink); font-variant-numeric: tabular-nums; }
 /* Percentage achter een aantal, zoals in de legenda bij Soort ("236 71%"): 13 px grijsbruin */
 .cijfers .pct { font-size: 13px; font-variant-numeric: tabular-nums; }
+/* Leeftijd (sinds 18 december 2026, gekozen in WJ testvoorbeeld, pagina Voorstel): onder de kolommen een strook met het aandeel met en zonder leeftijd, zoals de
+   balk bij Soort maar 12 px hoog. Zonder leeftijd is te groot voor een eigen kolom (meer dan drie keer de hoogste),
+   daarom deze strook. Met leeftijd amber, zonder leeftijd beige-grijs (de kleur van Overig), met leeftijd links;
+   elk stuk linkt naar Whisky's (#leeftijd-af en #leeftijd-zonder). */
+.verhouding { display: flex; height: 12px; border-radius: 4px; overflow: hidden; gap: 2px; margin-top: 8px; }   /* 8 px onder de as */
+.verhouding a { min-width: 6px; display: block; transition: filter .15s; }
+.verhouding a:hover, .verhouding a:focus-visible { filter: brightness(1.1); }
+/* Met leeftijd en Zonder leeftijd direct onder hun stuk van de strook: met links, zonder rechts, in de
+   letter van de cijfers (15 px grijsbruin, getal vet, percentage 13 px). Past het niet naast elkaar, dan zonder eronder,
+   rechts uitgelijnd. De losse regels Met/Zonder leeftijd in de cijfers zijn weg (sinds 18 december
+   2026); daar staat alleen nog Oudste, over de hele breedte. */
+.verhouding-tekst { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin-top: 6px; font-size: 15px; color: var(--muted); }
+.verhouding-tekst b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.verhouding-tekst .pct { font-size: 13px; font-variant-numeric: tabular-nums; }
+.verhouding-tekst > span:last-child { margin-left: auto; text-align: right; }
 /* ABV en Leeftijd op een telefoon: twee gelijke kolommen. Eerste cijfer links, tweede vanaf het midden, derde eronder */
 @media (max-width: 480px) {
-  #abv-cijfers, #leeftijd-cijfers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; }
-  #abv-cijfers > span:nth-child(3), #leeftijd-cijfers > span:nth-child(3) { grid-column: 1 / -1; }
+  #abv-cijfers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; }
+  #abv-cijfers > span:nth-child(3) { grid-column: 1 / -1; }
 }
 
 
@@ -581,9 +597,15 @@ wjKlaar.then(function (WJ) {
     const [pk, pn] = hoogste(telJaar);
     notitie($("leeftijd"), L.midden(pk), `<b>${pn}</b> van ${pk} jaar`, pk - van);
     const oudste = metLeeftijd.reduce((a, b) => b.leeftijd > a.leeftijd ? b : a);
-    $("leeftijd-cijfers").innerHTML = `<span>Met leeftijd: <b>${metLeeftijd.length}</b> <span class="pct">${pct(metLeeftijd.length)}</span></span>
-      <span>Zonder leeftijd: <b>${N - metLeeftijd.length}</b> <span class="pct">${pct(N - metLeeftijd.length)}</span></span>
-      <span>Oudste: <b><a class="naam" href="whisky.html#${oudste.nr}">${esc(oudste.naam)}</a></b></span>`;
+    // Strook met het aandeel met en zonder leeftijd, met de aantallen direct eronder (sinds 18 december 2026)
+    const MET_K = "#C9821F", ZONDER_K = "#CDB9A0", nZ = N - metLeeftijd.length;
+    const tMet = `Met leeftijd: ${wk(metLeeftijd.length)} (${pct(metLeeftijd.length)})`, tZ = `Zonder leeftijd: ${wk(nZ)} (${pct(nZ)})`;
+    $("leeftijd").insertAdjacentHTML("afterend", `<div class="verhouding">` +
+      `<a href="whiskys.html#leeftijd-af" style="flex:${metLeeftijd.length} 1 0;background:${MET_K}" data-tip="${esc(tMet)}" aria-label="${esc(tMet)}"></a>` +
+      (nZ ? `<a href="whiskys.html#leeftijd-zonder" style="flex:${nZ} 1 0;background:${ZONDER_K}" data-tip="${esc(tZ)}" aria-label="${esc(tZ)}"></a>` : "") + `</div>` +
+      `<div class="verhouding-tekst" aria-hidden="true"><span>Met leeftijd <b>${metLeeftijd.length}</b> <span class="pct">${pct(metLeeftijd.length)}</span></span>` +
+      (nZ ? `<span>Zonder leeftijd <b>${nZ}</b> <span class="pct">${pct(nZ)}</span></span>` : "") + `</div>`);
+    $("leeftijd-cijfers").innerHTML = `<span>Oudste: <b><a class="naam" href="whisky.html#${oudste.nr}">${esc(oudste.naam)}</a></b></span>`;
   }
 
 
