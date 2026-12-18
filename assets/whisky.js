@@ -385,6 +385,8 @@
     const lKol = homeKolommen(telL, w.leeftijd || null, { aria: `Aantal whisky's per leeftijd${w.leeftijd ? "; " + w.leeftijd + " jaar donker" : ""}`,
       kleur: (x, van, tot) => kleurOp(tot > van ? (x - van) / (tot - van) * .85 + .12 : .5), tip: (x, n) => `${x} jaar: ${wk(n)}`,
       label: x => x % 5 === 0 ? x + " j" : "", href: x => `whiskys.html#leeftijd-${x}` });
+    // Whisky zonder leeftijd: bij Leeftijd geen kolommen (er is geen kolom van deze whisky), alleen de tekst en de balken
+    // Gemiddeld per groep (sinds 18 december 2026)
     const hoog = kortFeiten(D, w, p);
     // Volgorde (sinds 18 december 2026): kop met gegevens, In het kort, het merk, Sterkte, Leeftijd (het merk stond eerst onderaan).
     // De kop met de naam is ook de titel van de gegevens (sinds 25 oktober 2026; daarvoor een eigen kop "Over deze whisky")
@@ -393,7 +395,7 @@
       <section class="blok"><h2><span class="k">${esc(w.merk)}</span></h2><p class="tekst">${V.merk}</p>${I.merk.length > 1 ? recentLijst(D, [...I.merk].sort((a, b) => b.nr - a.nr), w) : ""}</section>
       <section class="blok"><h2><span class="k">Sterkte</span></h2><p class="tekst">${V.sterkte}</p>${abvKol}
         <p class="tussen klein">Gemiddeld per groep</p>${vergelijkBalken(D, w, "abv")}</section>
-      <section class="blok"><h2><span class="k">Leeftijd</span></h2><p class="tekst">${V.leeftijd}</p>${lKol}
+      <section class="blok"><h2><span class="k">Leeftijd</span></h2><p class="tekst">${V.leeftijd}</p>${w.leeftijd ? lKol : ""}
         <p class="tussen klein">Gemiddeld per groep</p>${vergelijkBalken(D, w, "leeftijd")}</section>`;
   }
 
