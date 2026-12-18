@@ -160,11 +160,15 @@
   // Elke balk (behalve Deze whisky) is een link naar Whisky's voor wat ervoor staat (sinds 24 oktober 2026, 23:30):
   // merk en regio via het zoekveld (#zoek-…), land en soort via de groep (#land-…, #soort-…), Alle whisky's gesorteerd
   // op sterkte of leeftijd (#abv-af, #leeftijd-af).
+  const LEEG = "leeg";
   function vergelijkBalken(D, w, wat) {
     const I = D.info(w), slug = D.WJ.slug;
+    // LEEG (sinds 18 december 2026): een groep zonder één whisky met een leeftijd (bijv. Penderyn, Wales, Japan) blijft staan
+    // met een lege balk en –, zodat je ziet dat er geen gemiddelde is (eerst viel de regel weg)
     const rij = (label, v, deze, max, min, eenheid, href) => {
       if (v == null) return "";
-      const binnen = `<span class="v-naam">${label}</span><span class="v-baan"><span style="width:${((v - min) / (max - min) * 100).toFixed(1)}%"></span></span><b>${eenheid === "%" ? abv1(v) : getal(v) + eenheid}</b>`;
+      const leeg = v === LEEG;
+      const binnen = `<span class="v-naam">${label}</span><span class="v-baan"><span style="width:${leeg ? 0 : ((v - min) / (max - min) * 100).toFixed(1)}%"></span></span><b${leeg ? ' class="leeg"' : ""}>${leeg ? "–" : eenheid === "%" ? abv1(v) : getal(v) + eenheid}</b>`;
       return deze || !href ? `<li${deze ? ' class="deze"' : ""}><span class="v-rij">${binnen}</span></li>` : `<li><a class="v-rij" href="${href}">${binnen}</a></li>`;
     };
     const naam = (t, n) => `${t}<span class="klein">${n}</span>`;
@@ -180,9 +184,13 @@
     }
     const mL = a => a.filter(x => x.leeftijd).length;
     const oudste = Math.max(1, ...D.WJ.whiskys.map(x => x.leeftijd || 0));
-    const r = [["Deze whisky", w.leeftijd, true], [naam(esc(w.merk), mL(I.merk)), mL(I.merk) > 1 ? I.gemL.merk : null, false, L.merk],
-      I.regio ? [naam(rg, mL(I.regio)), I.gemL.regio, false, L.regio] : null, [naam(esc(w.land), mL(I.land)), I.gemL.land, false, L.land],
-      [naam(esc(w.soort), mL(I.soort)), I.gemL.soort, false, L.soort],
+    const of = (g, n) => n ? g : LEEG;   // geen whisky met een leeftijd in de groep: lege regel
+    // Merk: alleen als het merk meer dan één whisky heeft; zonder één leeftijd in het merk een lege regel, met maar één
+    // (deze whisky zelf) geen regel, zoals voorheen
+    const merkV = I.merk.length < 2 ? null : mL(I.merk) === 0 ? LEEG : mL(I.merk) > 1 ? I.gemL.merk : null;
+    const r = [["Deze whisky", w.leeftijd, true], [naam(esc(w.merk), mL(I.merk)), merkV, false, L.merk],
+      I.regio ? [naam(rg, mL(I.regio)), of(I.gemL.regio, mL(I.regio)), false, L.regio] : null, [naam(esc(w.land), mL(I.land)), of(I.gemL.land, mL(I.land)), false, L.land],
+      [naam(esc(w.soort), mL(I.soort)), of(I.gemL.soort, mL(I.soort)), false, L.soort],
       [naam("Alle whisky's", mL(D.WJ.whiskys)), I.gemL.alles, false, "whiskys.html#leeftijd-af"]].filter(Boolean);
     return `<ul class="vergelijk gelijk">${r.map(([l, v, d, h]) => rij(l, v, d, oudste, 0, " j", h)).join("")}</ul>`;
   }
