@@ -193,7 +193,7 @@ main.wrap { padding-bottom: 27px; }   /* 29 px zichtbaar van de laatste regel (C
 .mk-in .pl { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
 .mk-in .namen { line-height: 21px; color: var(--ink); min-width: 0; }
 .mk-in .baan { display: block; height: 20px; background: var(--track); border-radius: 0 6px 6px 0; text-decoration: none; }
-.mk-in .baan span { display: flex; align-items: center; justify-content: flex-end; height: 100%; padding-right: 7px; box-sizing: border-box; min-width: 26px; border-radius: 0 6px 6px 0; color: var(--on-fg); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; transition: filter .15s; }
+.mk-in .baan span { display: flex; align-items: center; justify-content: flex-end; height: 100%; padding-right: 7px; padding-bottom: 1px; box-sizing: border-box; min-width: 26px; border-radius: 0 6px 6px 0; color: var(--on-fg); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; transition: filter .15s; }
 .mk-in a.baan:hover span, .mk-in a.baan:focus-visible span { filter: brightness(1.1); }
 .mk-in a.baan:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
@@ -255,6 +255,7 @@ main.wrap { padding-bottom: 27px; }   /* 29 px zichtbaar van de laatste regel (C
 .nieuw .nm .tag + .tag { margin-left: 4px; }
 /* Labels zoals op Whisky's (12 px, 3 px boven en onder, 10 px opzij), alleen achter de gegevens op dezelfde regel */
 .nieuw .nm .tag { display: inline-block; margin: -4px 0 -4px 8px; vertical-align: middle; line-height: 1.4; }   /* 22,8 px hoog, net als op Whisky's; de regel blijft 20 px */
+/* padding-bottom 1 px: Barlow-cijfers stonden 1,5 px te laag in de balk (5,5 px boven, 4 onder); nu gelijk of op een halve pixel na (20 december 2026) */
 </style>
 </head>
 <body>
