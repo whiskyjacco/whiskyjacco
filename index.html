@@ -185,12 +185,11 @@ main.wrap { padding-bottom: 27px; }   /* 29 px zichtbaar van de laatste regel (C
 
 
 /* Merken (sinds 20 december 2026, uit WJ testvoorbeeld, pagina Ideeën, "In de balk"): top 10 met gedeelde plaatsen,
-   één regel per plaats. Plek 13 px grijsbruin, rechts uitgelijnd en 8 px van de naam (zoals vierkantje en naam in de
-   legenda's); naam 15 px; balk 20 px met het aantal in wit erin (15 px vet), kleur op aantal (kleurschaal); regels 25 px
-   van boven tot boven (21 + 4), zoals de legenda's. De naamkolom neemt hoogstens 58%. */
-.mk-in { list-style: none; margin: 0; padding: 0; font-size: 15px; display: grid; grid-template-columns: var(--pl-breed, 1.2em) fit-content(58%) minmax(0, 1fr); column-gap: 8px; row-gap: 4px; align-items: center; }
+   één regel per plaats, zonder plaatsnummer (weg sinds 20 december 2026, 19:40); naam 15 px; balk 20 px met het aantal in wit erin (15 px vet), kleur op aantal (kleurschaal); regels 25 px
+   van boven tot boven (21 + 4), zoals de legenda's. Naam en balk elk de helft (vast), 8 px ertussen (sinds 20 december 2026,
+   19:55), zodat de balk op een telefoon begint waar de tweede kolom van de legenda's en cijfers begint (184 px). */
+.mk-in { list-style: none; margin: 0; padding: 0; font-size: 15px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; row-gap: 4px; align-items: center; }
 .mk-in li { display: contents; }
-.mk-in .pl { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
 .mk-in .namen { line-height: 21px; color: var(--ink); min-width: 0; }
 .mk-in .baan { display: block; height: 20px; background: var(--track); border-radius: 0 6px 6px 0; text-decoration: none; }
 .mk-in .baan span { display: flex; align-items: center; justify-content: flex-end; height: 100%; padding-right: 7px; padding-bottom: 1px; box-sizing: border-box; min-width: 26px; border-radius: 0 6px 6px 0; color: var(--on-fg); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; transition: filter .15s; }
@@ -669,14 +668,8 @@ wjKlaar.then(function (WJ) {
       const baan = ms.length === 1
         ? `<a class="baan" href="${zoekLink(ms[0])}" data-tip="${esc(t)}" aria-label="${esc(t)}">${balk}</a>`
         : `<span class="baan" data-tip="${esc(t)}">${balk}</span>`;
-      return `<li><span class="pl">${plaats}</span><span class="namen">${ms.map(m => `<a class="naam" href="${zoekLink(m)}">${esc(m)}</a>`).join(", ")}</span>${baan}</li>`;
+      return `<li><span class="namen">${ms.map(m => `<a class="naam" href="${zoekLink(m)}">${esc(m)}</a>`).join(", ")}</span>${baan}</li>`;
     }).join("");
-    // Plekkolom zo breed als de cijfers zelf, zodat nummer en naam 8 px uit elkaar staan
-    const plMaat = () => {
-      const w = Math.max(0, ...[...$("merken").querySelectorAll(".pl")].map(x => { const r = document.createRange(); r.selectNodeContents(x); return r.getBoundingClientRect().width; }));
-      $("merken").style.setProperty("--pl-breed", w > 0 ? Math.ceil(w) + "px" : "1.2em");
-    };
-    plMaat(); if (document.fonts) document.fonts.ready.then(plMaat);
     const eenKeer = merken.filter(([, n]) => n === 1).length;
     const pctM = x => Math.round(x / merken.length * 100) + "%";
     $("merken-cijfers").innerHTML = `<span>Merken: <b>${merken.length}</b></span>
