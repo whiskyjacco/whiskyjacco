@@ -184,17 +184,27 @@ main.wrap { padding-bottom: 27px; }   /* 29 px zichtbaar van de laatste regel (C
 }
 
 
-/* Merken (sinds 20 december 2026, uit WJ testvoorbeeld, pagina Ideeën, "In de balk"): top 10 met gedeelde plaatsen,
-   één regel per plaats, zonder plaatsnummer (weg sinds 20 december 2026, 19:40); naam 15 px; balk 20 px met het aantal in wit erin (15 px vet), kleur op aantal (kleurschaal); regels 25 px
-   van boven tot boven (21 + 4), zoals de legenda's. Naam en balk elk de helft (vast), 8 px ertussen (sinds 20 december 2026,
-   19:55), zodat de balk op een telefoon begint waar de tweede kolom van de legenda's en cijfers begint (184 px). */
-.mk-in { list-style: none; margin: 0; padding: 0; font-size: 15px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; row-gap: 4px; align-items: center; }
-.mk-in li { display: contents; }
-.mk-in .namen { line-height: 21px; color: var(--ink); min-width: 0; }
-.mk-in .baan { display: block; height: 20px; background: var(--track); border-radius: 0 6px 6px 0; text-decoration: none; }
-.mk-in .baan span { display: flex; align-items: center; justify-content: flex-end; height: 100%; padding-right: 7px; padding-bottom: 1px; box-sizing: border-box; min-width: 26px; border-radius: 0 6px 6px 0; color: var(--on-fg); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; transition: filter .15s; }
-.mk-in a.baan:hover span, .mk-in a.baan:focus-visible span { filter: brightness(1.1); }
-.mk-in a.baan:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+/* Merken (sinds 20 december 2026; nieuwe opzet 23:25 uit WJ testvoorbeeld, Ideeën "Merken nieuw" met kleur C): alle merken
+   op plek 10 of beter. Ingeklapt één regel per plek: plaatsnummer (13 px grijsbruin, rechts uitgelijnd, 6 px tot de naam,
+   zodat de naam op 20 px staat zoals in de legenda's), bij een gedeelde plek een willekeurig merk met "+2". Knop Toon meer
+   (zoals bij Land): één regel per merk, op alfabet, nummer alleen bij het eerste van een plek. De balk begint na de langste
+   naam (8 px); balk 20 px, hoeken 0 6 6 0; achter de balk het aantal (15 px vet) en het percentage van alle whisky's
+   (13 px grijsbruin), 8 px na de balk. Kleur: gelijke stappen per plek op de kleurschaal (bereik als Leeftijd, .12–.97),
+   plek 1 het donkerst. Regels 25 px. */
+.mk-r { list-style: none; margin: 0; padding: 0; font-size: 15px; display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); column-gap: 8px; row-gap: 4px; align-items: center; }
+.mk-r li { display: contents; }
+.mk-r .pl { font-size: 13px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; line-height: 21px; white-space: nowrap; margin-right: -2px; transform: translateY(.75px); }   /* 13 px-cijfers staan anders 0,5–1 px hoger dan de naam */
+.mk-r .namen { line-height: 21px; color: var(--ink); min-width: 0; white-space: nowrap; }
+.mk-r .plus { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }   /* "+2": zoveel merken met hetzelfde aantal */
+.mk-r .baan { display: flex; align-items: center; gap: 8px; height: 21px; text-decoration: none; color: var(--ink); }
+.mk-r .baan i { display: block; height: 20px; border-radius: 0 6px 6px 0; flex: none; transition: filter .15s; }
+.mk-r .baan .getal { white-space: nowrap; line-height: 21px; flex: none; }
+.mk-r .baan b { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mk-r .pct { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mk-r a.baan:hover i, .mk-r a.baan:focus-visible i { filter: brightness(1.1); }
+.mk-r a.baan:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+/* Na Toon meer: 12 px van de knoptekst tot de cijfers, gelijk aan lijst → knoptekst (de knop is 40 px hoog) */
+#merk-klap + .cijfers { margin-top: 2.5px; }
 
 /* Collectie (sinds 20 december 2026, uit WJ testvoorbeeld, pagina Ideeën): tabel met per groep (Open, Dicht, Nieuw) het
    aantal flessen, samples en mini's; linksboven het totaal (20 px Barlow Condensed, zoals de notities) met "totaal".
@@ -328,7 +338,8 @@ main.wrap { padding-bottom: 27px; }   /* 29 px zichtbaar van de laatste regel (C
 
     <div class="grafiekblok" id="merken-blok" hidden>
       <h3><span class="l">Merken</span><a href="whiskys.html#az">Bekijk alle whisky's</a></h3>
-      <ol class="mk-in" id="merken" aria-label="De tien merken die je het vaakst proefde"></ol>
+      <ol class="mk-r" id="merken" aria-label="De merken die je het vaakst proefde"></ol>
+      <button type="button" class="klap" id="merk-klap" aria-expanded="false" aria-controls="merken" hidden><span>Toon meer</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="cijfers" id="merken-cijfers"></div>
     </div>
 
@@ -651,7 +662,6 @@ wjKlaar.then(function (WJ) {
   const merken = [...telMerk].sort((a, b) => b[1] - a[1] || kaalThe(a[0]).localeCompare(kaalThe(b[0]), "nl"));
   if (merken.length) {
     const maxM = merken[0][1];
-    const kleurN = n => kleurOp(.2 + .8 * (n - 1) / Math.max(1, maxM - 1));
     // Top 10 met gedeelde plaatsen (1, 2, 3, 4, 4, 6 …); alle merken op plaats 10 of beter doen mee, één regel per plaats
     const top = merken.map(([m, n]) => ({ m, n, plaats: 1 + merken.filter(([, x]) => x > n).length })).filter(x => x.plaats <= 10);
     const plaatsen = [...new Set(top.map(x => x.plaats))].map(p => ({ plaats: p, n: top.find(x => x.plaats === p).n, ms: top.filter(x => x.plaats === p).map(x => x.m) }));
@@ -661,21 +671,42 @@ wjKlaar.then(function (WJ) {
     const tipVan = (ms, n) => ms.length === 1
       ? (l => `${ms[0]}: ${wk(n)} · eerste ${l[0].toon}, meest recente ${l[l.length - 1].toon}`)(vanMerk(ms[0]))
       : `${ms.join(", ")}: elk ${wk(n)}`;
-    $("merken").innerHTML = plaatsen.map(({ plaats, n, ms }) => {
-      const t = tipVan(ms, n);
-      const balk = `<span style="width:${(n / maxM * 100).toFixed(1)}%;background:${kleurN(n)}">${n}</span>`;
-      // De balk linkt naar Whisky's met het merk in het zoekveld; bij een gedeelde plaats alleen een uitlegje
-      const baan = ms.length === 1
-        ? `<a class="baan" href="${zoekLink(ms[0])}" data-tip="${esc(t)}" aria-label="${esc(t)}">${balk}</a>`
-        : `<span class="baan" data-tip="${esc(t)}">${balk}</span>`;
-      return `<li><span class="namen">${ms.map(m => `<a class="naam" href="${zoekLink(m)}">${esc(m)}</a>`).join(", ")}</span>${baan}</li>`;
-    }).join("");
+    // Kleur: gelijke stappen per plek (plek 1 het donkerst), bereik van Leeftijd (.12–.97)
+    const P = plaatsen.length;
+    const kleurPlek = i => kleurOp(.12 + .85 * (P > 1 ? (P - 1 - i) / (P - 1) : 1));
+    // Ingeklapt bij een gedeelde plek een willekeurig merk vooraan, één keer gekozen bij het laden (open/dicht verandert
+    // het niet); uitgeklapt op alfabet (zonder "The")
+    const gekozen = plaatsen.map(({ ms }) => Math.floor(Math.random() * ms.length));
+    let merkOpen = false;
+    const tekenMerken = () => {
+      const rijen = merkOpen
+        ? plaatsen.flatMap(({ plaats, n, ms }, i) => ms.map((m, j) => ({ ms: [m], n, i, pl: j === 0 ? plaats : "" })))
+        : plaatsen.map(({ plaats, n, ms }, i) => ({ ms: [ms[gekozen[i]], ...ms.filter((_, j) => j !== gekozen[i])], n, i, pl: plaats }));
+      $("merken").innerHTML = rijen.map(({ ms, n, i, pl }) => {
+        const t = tipVan(ms, n), meer = ms.length - 1;
+        const balk = `<i style="width:calc((100% - var(--getal-b, 48px) - 8px) * ${(n / maxM).toFixed(4)});background:${kleurPlek(i)}"></i><span class="getal"><b>${n}</b> <span class="pct">${pct(n)}</span></span>`;
+        const naam = `<a class="naam" href="${zoekLink(ms[0])}">${esc(ms[0])}</a>` + (meer ? ` <span class="plus" data-tip="${esc(ms.slice(1).join(", "))}">+${meer}</span>` : "");
+        return `<li><span class="pl">${pl}</span><span class="namen">${naam}</span>` + (meer
+          ? `<span class="baan" data-tip="${esc(t)}">${balk}</span>`
+          : `<a class="baan" href="${zoekLink(ms[0])}" data-tip="${esc(t)}" aria-label="${esc(t)}">${balk}</a>`) + `</li>`;
+      }).join("");
+      // ruimte voor "17 5%" achter de balk: de breedte van het breedste getal + percentage
+      const breed = Math.max(...[...$("merken").querySelectorAll(".baan .getal")].map(x => x.getBoundingClientRect().width));
+      if (breed > 0) $("merken").style.setProperty("--getal-b", Math.ceil(breed) + "px");
+      const knop = $("merk-klap");
+      knop.hidden = plaatsen.length === top.length;   // geen gedeelde plek: niets uit te klappen
+      knop.setAttribute("aria-expanded", merkOpen);
+      knop.querySelector("span").textContent = merkOpen ? "Toon minder" : "Toon meer";
+    };
+    $("merk-klap").addEventListener("click", () => { merkOpen = !merkOpen; tekenMerken(); });
     const eenKeer = merken.filter(([, n]) => n === 1).length;
     const pctM = x => Math.round(x / merken.length * 100) + "%";
-    $("merken-cijfers").innerHTML = `<span>Merken: <b>${merken.length}</b></span>
+    $("merken-cijfers").innerHTML = `<span>Totaal: <b>${merken.length}</b></span>
       <span>In top 10: <b>${top.length}</b> <span class="pct">${pctM(top.length)}</span></span>
       <span>Eén keer geproefd: <b>${eenKeer}</b> <span class="pct">${pctM(eenKeer)}</span></span>`;
     $("merken-blok").hidden = false;
+    tekenMerken();   // pas na zichtbaar maken, anders zijn de maten van de getallen 0
+    if (document.fonts) document.fonts.ready.then(tekenMerken);
   }
 
   // ---------- Collectie (sinds 20 december 2026) ----------
