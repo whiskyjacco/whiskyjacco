@@ -217,6 +217,8 @@ main.wrap { padding-bottom: 27px; }   /* 29 px zichtbaar van de laatste regel (C
 .ct th.hoek { text-align: left; vertical-align: bottom; font-family: var(--display); font-size: 20px; font-weight: 700; color: var(--ink); line-height: 1; }
 .ct th.hoek .hoek-w { font-family: var(--body); font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 6px; }
 @media (max-width: 480px) { .ct th, .ct td { padding-left: 12px; } }
+/* Cijfers en kolomkoppen in het midden van hun kolom (sinds 20 december 2026, 13:30), 6 px links en rechts */
+.ct th:not(:first-child), .ct td:not(:first-child) { text-align: center; padding-left: 6px; padding-right: 6px; }
 @media (max-width: 480px) {
   #merken-cijfers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; }
   #merken-cijfers > span:nth-child(3) { grid-column: 1 / -1; }
