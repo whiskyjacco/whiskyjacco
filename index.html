@@ -69,7 +69,10 @@
 
 
 section.blok { padding-top: 20px; }
-main.wrap { padding-bottom: 14.5px; }   /* 29 px zichtbaar van de onderkant van "Toon alle … landen" tot de voet (sinds 22 oktober 2026; was 27 px onder de legenda) */
+main.wrap { padding-bottom: 27px; }   /* 29 px zichtbaar van de laatste regel (Collectie) tot de voet (sinds 20 december 2026; daarvoor 14,5 px onder de knop bij Land) */
+/* Merken staat onder Land: de knop "Toon meer" is 40 px hoog met de tekst in het midden, dus 9,5 px minder boven Merken,
+   zodat het ook hier 19 px is van de laatste tekst tot de volgende kop */
+#merken-blok { padding-top: 10.5px; }
 /* Kopje Recent (sinds 22 oktober 2026; was Nieuw, dat woord is nu een groep op Collectie): zelfde stijl als Soort, ABV en Leeftijd (hoofdletters, vet, streep eronder) */
 .blok h2 { margin: 0 0 10px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
 .blok h2 .k { font-family: var(--display); font-size: 28px; font-weight: 700; line-height: 1.05; letter-spacing: .04em; text-transform: uppercase; }
@@ -90,7 +93,7 @@ main.wrap { padding-bottom: 14.5px; }   /* 29 px zichtbaar van de onderkant van 
 /* Bij aanwijzen: 10% lichter, zonder randje, net als de kolommen bij Leeftijd en ABV, de ring bij Land en de blokjes
    in de legenda (sinds 11 oktober 2026, 18:40; daarvoor 12% lichter met een donker randje) */
 .stapel a:hover, .stapel a:focus-visible { filter: brightness(1.1); }
-.legenda { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 16px; font-size: 15px; }
+.legenda { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 16px; font-size: 15px; }   /* regels 25 px van boven tot boven (21 + 4; sinds 20 december 2026, was 27) */
 .legenda li { display: flex; align-items: center; gap: 8px; min-width: 0; }
 /* Kleur in de legenda: vierkantje van 12 px (sinds 10 oktober 2026 weer; tussendoor een balkje van 6 × 12 px) */
 .legenda i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
@@ -146,7 +149,7 @@ main.wrap { padding-bottom: 14.5px; }   /* 29 px zichtbaar van de onderkant van 
 /* Vatsterkte: streepjeslijn en bijschrift in dezelfde kleur (grijsbruin); bijschrift als de andere: 13 px normaal */
 .zone { position: absolute; top: 0; height: 170px; border-left: 2px dashed var(--muted); pointer-events: none; }
 .zone em { position: absolute; top: -2px; left: 6px; font-style: normal; font-size: 13px; font-weight: 400; color: var(--muted); white-space: nowrap; background: var(--bg); padding: 0 3px; }
-.cijfers { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 12px; font-size: 15px; color: var(--muted); }
+.cijfers { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 12px; font-size: 15px; color: var(--muted); }   /* 25 px tussen de regels, zoals de legenda's (sinds 20 december 2026, was 27) */
 .cijfers b { color: var(--ink); font-variant-numeric: tabular-nums; }
 /* Percentage achter een aantal, zoals in de legenda bij Soort ("236 71%"): 13 px grijsbruin */
 .cijfers .pct { font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -180,6 +183,44 @@ main.wrap { padding-bottom: 14.5px; }   /* 29 px zichtbaar van de onderkant van 
   #regio-cijfers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; }
 }
 
+
+/* Merken (sinds 20 december 2026, uit WJ testvoorbeeld, pagina Ideeën, "In de balk"): top 10 met gedeelde plaatsen,
+   één regel per plaats. Plek 13 px grijsbruin, rechts uitgelijnd en 8 px van de naam (zoals vierkantje en naam in de
+   legenda's); naam 15 px; balk 20 px met het aantal in wit erin (15 px vet), kleur op aantal (kleurschaal); regels 25 px
+   van boven tot boven (21 + 4), zoals de legenda's. De naamkolom neemt hoogstens 58%. */
+.mk-in { list-style: none; margin: 0; padding: 0; font-size: 15px; display: grid; grid-template-columns: var(--pl-breed, 1.2em) fit-content(58%) minmax(0, 1fr); column-gap: 8px; row-gap: 4px; align-items: center; }
+.mk-in li { display: contents; }
+.mk-in .pl { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.mk-in .namen { line-height: 21px; color: var(--ink); min-width: 0; }
+.mk-in .baan { display: block; height: 20px; background: var(--track); border-radius: 0 6px 6px 0; text-decoration: none; }
+.mk-in .baan span { display: flex; align-items: center; justify-content: flex-end; height: 100%; padding-right: 7px; box-sizing: border-box; min-width: 26px; border-radius: 0 6px 6px 0; color: var(--on-fg); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; transition: filter .15s; }
+.mk-in a.baan:hover span, .mk-in a.baan:focus-visible span { filter: brightness(1.1); }
+.mk-in a.baan:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+/* Collectie (sinds 20 december 2026, uit WJ testvoorbeeld, pagina Ideeën): tabel met per groep (Open, Dicht, Nieuw) het
+   aantal flessen, samples en mini's; linksboven het totaal (20 px Barlow Condensed, zoals de notities) met "totaal".
+   Vierkantje zoals in de legenda's (12 px, hoeken 3 px, 8 px tot de naam, linkt naar de groep op Collectie);
+   kleuren op plek zoals Soort. Regels 25 px van boven tot boven (21 + 2 + 2). */
+.tabel-wrap { overflow-x: auto; }
+.ct { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.ct th { font-weight: 400; font-size: 13px; color: var(--muted); text-align: right; padding: 0 0 5px 20px; white-space: nowrap; box-shadow: inset 0 -1px 0 var(--line); }   /* lijntje als schaduw: een rand zou in een tabel half in de eerste regel vallen */
+.ct th:first-child, .ct td:first-child { text-align: left; padding-left: 0; }
+.ct td { padding: 2px 0 2px 20px; text-align: right; white-space: nowrap; line-height: 21px; }
+.ct td + td { font-weight: 700; }
+.ct .cel { display: flex; align-items: center; height: 21px; }
+.ct .stip { display: block; width: 12px; height: 12px; border-radius: 3px; }
+.ct a.stip-link { display: block; padding: 8px; margin: -8px; line-height: 0; }
+.ct a.stip-link .stip { transition: filter .15s; }
+.ct a.stip-link:hover .stip, .ct a.stip-link:focus-visible .stip { filter: brightness(1.1); }
+.ct a.stip-link + span { margin-left: 8px; }
+.ct .nul { color: var(--btn-off); font-weight: 400; }
+.ct th.hoek { text-align: left; vertical-align: bottom; font-family: var(--display); font-size: 20px; font-weight: 700; color: var(--ink); line-height: 1; }
+.ct th.hoek .hoek-w { font-family: var(--body); font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+@media (max-width: 480px) { .ct th, .ct td { padding-left: 12px; } }
+@media (max-width: 480px) {
+  #merken-cijfers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; }
+  #merken-cijfers > span:nth-child(3) { grid-column: 1 / -1; }
+}
 
 #tip { position: fixed; z-index: 40; pointer-events: none; background: var(--ink); color: var(--on-fg); font-size: 14px; padding: 6px 10px; border-radius: 10px; opacity: 0; transition: opacity .1s; white-space: nowrap; }
 #tip.toon { opacity: 1; }
@@ -281,6 +322,18 @@ main.wrap { padding-bottom: 14.5px; }   /* 29 px zichtbaar van de onderkant van 
         <ul class="legenda" id="ring-legenda"></ul>
       </div>
       <button type="button" class="klap" id="land-klap" aria-expanded="false" aria-controls="ring-legenda" hidden><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+
+    <div class="grafiekblok" id="merken-blok" hidden>
+      <h3><span class="l">Merken</span><a href="whiskys.html#az">Bekijk alle whisky's</a></h3>
+      <ol class="mk-in" id="merken" aria-label="De tien merken die je het vaakst proefde"></ol>
+      <div class="cijfers" id="merken-cijfers"></div>
+    </div>
+
+    <div class="grafiekblok" id="collectie-blok" hidden>
+      <h3><span class="l">Collectie</span><a href="collectie.html">Bekijk de collectie</a></h3>
+      <div class="tabel-wrap" id="collectie-tabel"></div>
+      <div class="cijfers" id="collectie-cijfers"></div>
     </div>
   </section>
 </main>
@@ -586,6 +639,77 @@ wjKlaar.then(function (WJ) {
       <span>Oudste: <b><a class="naam" href="whisky.html#${oudste.nr}">${esc(oudste.naam)}</a></b></span>`;
   }
 
+
+  // ---------- Merken (sinds 20 december 2026) ----------
+  // Merk uit de kolom Merk van de sheet; is die leeg (nieuwe whisky), dan het eerste woord van de naam ("The" erbij).
+  const kaalThe = m => m.replace(/^the\s+/i, "");
+  const merkVan = w => w.merk || ((/^the\s+/i.test(w.naam) ? "The " : "") + kaalThe(w.naam).split(" ")[0]);
+  const telMerk = new Map();
+  whiskys.forEach(w => { const m = merkVan(w); telMerk.set(m, (telMerk.get(m) || 0) + 1); });
+  const merken = [...telMerk].sort((a, b) => b[1] - a[1] || kaalThe(a[0]).localeCompare(kaalThe(b[0]), "nl"));
+  if (merken.length) {
+    const maxM = merken[0][1];
+    const kleurN = n => kleurOp(.2 + .8 * (n - 1) / Math.max(1, maxM - 1));
+    // Top 10 met gedeelde plaatsen (1, 2, 3, 4, 4, 6 …); alle merken op plaats 10 of beter doen mee, één regel per plaats
+    const top = merken.map(([m, n]) => ({ m, n, plaats: 1 + merken.filter(([, x]) => x > n).length })).filter(x => x.plaats <= 10);
+    const plaatsen = [...new Set(top.map(x => x.plaats))].map(p => ({ plaats: p, n: top.find(x => x.plaats === p).n, ms: top.filter(x => x.plaats === p).map(x => x.m) }));
+    const vanMerk = m => whiskys.filter(w => merkVan(w) === m).sort((a, b) => a.nr - b.nr);
+    const zoekLink = m => `whiskys.html#zoek-${slug(kaalThe(m))}`;
+    // Uitlegje: bij één merk ook de eerste en de meest recente whisky (op nummer)
+    const tipVan = (ms, n) => ms.length === 1
+      ? (l => `${ms[0]}: ${wk(n)} · eerste ${l[0].toon}, meest recente ${l[l.length - 1].toon}`)(vanMerk(ms[0]))
+      : `${ms.join(", ")}: elk ${wk(n)}`;
+    $("merken").innerHTML = plaatsen.map(({ plaats, n, ms }) => {
+      const t = tipVan(ms, n);
+      const balk = `<span style="width:${(n / maxM * 100).toFixed(1)}%;background:${kleurN(n)}">${n}</span>`;
+      // De balk linkt naar Whisky's met het merk in het zoekveld; bij een gedeelde plaats alleen een uitlegje
+      const baan = ms.length === 1
+        ? `<a class="baan" href="${zoekLink(ms[0])}" data-tip="${esc(t)}" aria-label="${esc(t)}">${balk}</a>`
+        : `<span class="baan" data-tip="${esc(t)}">${balk}</span>`;
+      return `<li><span class="pl">${plaats}</span><span class="namen">${ms.map(m => `<a class="naam" href="${zoekLink(m)}">${esc(m)}</a>`).join(", ")}</span>${baan}</li>`;
+    }).join("");
+    // Plekkolom zo breed als de cijfers zelf, zodat nummer en naam 8 px uit elkaar staan
+    const plMaat = () => {
+      const w = Math.max(0, ...[...$("merken").querySelectorAll(".pl")].map(x => { const r = document.createRange(); r.selectNodeContents(x); return r.getBoundingClientRect().width; }));
+      $("merken").style.setProperty("--pl-breed", w > 0 ? Math.ceil(w) + "px" : "1.2em");
+    };
+    plMaat(); if (document.fonts) document.fonts.ready.then(plMaat);
+    const eenKeer = merken.filter(([, n]) => n === 1).length;
+    const pctM = x => Math.round(x / merken.length * 100) + "%";
+    $("merken-cijfers").innerHTML = `<span>Merken: <b>${merken.length}</b></span>
+      <span>In top 10: <b>${top.length}</b> <span class="pct">${pctM(top.length)}</span></span>
+      <span>Eén keer geproefd: <b>${eenKeer}</b> <span class="pct">${pctM(eenKeer)}</span></span>`;
+    $("merken-blok").hidden = false;
+  }
+
+  // ---------- Collectie (sinds 20 december 2026) ----------
+  // Per groep het aantal flessen, samples en mini's; een soort die er niet is valt weg. Groepen zoals op de pagina
+  // Collectie; oude en nieuwe statussen in de sheet werken allebei.
+  const col = WJ.collectie || [];
+  if (col.length) {
+    const STATUS = [
+      { naam: "Open", kleur: "#C9821F", past: s => s === "geopend" || s === "open" },
+      { naam: "Dicht", kleur: "#7E3E14", past: s => s === "ongeopend" || s === "dicht" },
+      { naam: "Nieuw", kleur: "#EFCB6B", past: s => /nog niet geproefd|ongeproefd|^nieuw$/.test(s) }
+    ];
+    const groep = c => { const s = String(c.status || "").trim().toLowerCase(); return STATUS.find(g => g.past(s)); };
+    const telC = (st, type) => col.filter(c => groep(c) && (!st || groep(c) === st) && (!type || c.type === type)).reduce((t, c) => t + c.aantal, 0);
+    const TYPES = [["Fles", "Flessen"], ["Sample", "Samples"], ["Mini", "Mini's"]].filter(([t]) => telC(null, t) > 0);
+    const cel = n => n ? n : `<span class="nul">–</span>`;
+    $("collectie-tabel").innerHTML = `<table class="ct"><thead><tr><th class="hoek">${telC(null, null)}<span class="hoek-w">totaal</span></th>${TYPES.map(([, k]) => `<th>${k}</th>`).join("")}</tr></thead><tbody>` +
+      STATUS.map(st => `<tr><td><div class="cel"><a class="stip-link" href="collectie.html#${st.naam.toLowerCase()}" aria-label="Bekijk ${st.naam} op Collectie"><span class="stip" style="background:${st.kleur}"></span></a><span>${st.naam}</span></div></td>${TYPES.map(([t]) => `<td>${cel(telC(st, t))}</td>`).join("")}</tr>`).join("") +
+      `</tbody></table>`;
+    // Laatst geopend en Nieuwste aanwinst: hoogste nummer in de kolommen Geopend en Aankoop (leeg = valt weg).
+    // De naam linkt naar de detailpagina als de whisky op Whisky's staat; fles/sample/mini erachter klein en grijs.
+    const hoogsteNr = veld => col.filter(c => c[veld] != null).sort((a, b) => b[veld] - a[veld])[0];
+    const laatstOpen = hoogsteNr("geopend"), nieuwste = hoogsteNr("aankoop");
+    const vormWoord = c => ({ Fles: "fles", Sample: "sample", Mini: "mini" })[c.type] || "fles";
+    const colNaam = c => c.whisky ? `<a class="naam" href="whisky.html#${c.whisky.nr}">${esc(c.whisky.toon)}</a>` : esc(c.naam);
+    $("collectie-cijfers").innerHTML =
+      (laatstOpen ? `<span>Laatst geopend: <b>${colNaam(laatstOpen)}</b> <span class="pct">${vormWoord(laatstOpen)}</span></span>` : "") +
+      (nieuwste ? `<span>Nieuwste aanwinst: <b>${colNaam(nieuwste)}</b> <span class="pct">${vormWoord(nieuwste)}</span></span>` : "");
+    $("collectie-blok").hidden = false;
+  }
 
 });
 </script>
