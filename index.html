@@ -346,7 +346,7 @@ wjKlaar.then(function (WJ) {
       telt = true;
       el.style.width = el.getBoundingClientRect().width + "px";
       el.textContent = "0"; el.classList.remove("telt-nog");
-      const t0 = performance.now(), duur = 1000;
+      const t0 = performance.now(), duur = 1200;
       const stap = t => {
         const x = Math.min(1, (t - t0) / duur), e = 1 - Math.pow(1 - x, 3);
         el.textContent = Math.round(doel * e); sch.style.setProperty("--lijn", e.toFixed(3));
