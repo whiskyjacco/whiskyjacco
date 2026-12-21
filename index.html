@@ -206,28 +206,24 @@ main.wrap { padding-bottom: 27px; }   /* 29 px zichtbaar van de laatste regel (C
 /* Na Toon meer: 12 px van de knoptekst tot de cijfers, gelijk aan lijst → knoptekst (de knop is 40 px hoog) */
 #merk-klap + .cijfers { margin-top: 2.5px; }
 
-/* Collectie (sinds 20 december 2026, uit WJ testvoorbeeld, pagina Ideeën): tabel met per groep (Open, Dicht, Nieuw) het
-   aantal flessen, samples en mini's; linksboven het totaal (20 px Barlow Condensed, zoals de notities) met "totaal".
-   Vierkantje zoals in de legenda's (12 px, hoeken 3 px, 8 px tot de naam, linkt naar de groep op Collectie);
-   kleuren op plek zoals Soort. Regels 25 px van boven tot boven (21 + 2 + 2). */
-.tabel-wrap { overflow: visible; }   /* niet schuifbaar: de tabel past altijd, en het tikvlak van het laatste vierkantje stak 2 px uit (gaf een klein schuifvak; 20 december 2026) */
-.ct { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
-.ct th { font-weight: 400; font-size: 13px; color: var(--muted); text-align: right; padding: 0 0 5px 20px; white-space: nowrap; box-shadow: inset 0 -1px 0 var(--line); }   /* lijntje als schaduw: een rand zou in een tabel half in de eerste regel vallen */
-.ct th:first-child, .ct td:first-child { text-align: left; padding-left: 0; }
-.ct td { padding: 2px 0 2px 20px; text-align: right; white-space: nowrap; line-height: 21px; }
-.ct td + td { font-weight: 700; }
-.ct .cel { display: flex; align-items: center; height: 21px; }
-.ct .stip { display: block; width: 12px; height: 12px; border-radius: 3px; }
-.ct a.stip-link { display: block; padding: 8px; margin: -8px; line-height: 0; }
-.ct a.stip-link .stip { transition: filter .15s; }
-.ct a.stip-link:hover .stip, .ct a.stip-link:focus-visible .stip { filter: brightness(1.1); }
-.ct a.stip-link + span { margin-left: 8px; }
-.ct .nul { color: var(--btn-off); font-weight: 400; }
-.ct th.hoek { text-align: left; vertical-align: bottom; font-family: var(--display); font-size: 20px; font-weight: 700; color: var(--ink); line-height: 1; }
-.ct th.hoek .hoek-w { font-family: var(--body); font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 6px; }
-@media (max-width: 480px) { .ct th, .ct td { padding-left: 12px; } }
-/* Cijfers en kolomkoppen in het midden van hun kolom (sinds 20 december 2026, 13:30), 6 px links en rechts */
-.ct th:not(:first-child), .ct td:not(:first-child) { text-align: center; padding-left: 6px; padding-right: 6px; }
+/* Collectie (sinds 21 december 2026, uit WJ testvoorbeeld, Ideeën versie 1; daarvoor een tabel): per groep (Open, Dicht,
+   Nieuw) een regel per soort die er is (flessen, samples, mini's), niet doorlopend. Op de eerste regel van de groep een
+   vierkantje zoals in de legenda's (12 px, hoeken 3 px, 8 px tot de naam, linkt naar de groep op Collectie, tikvlak 8 px
+   rondom) en de naam met het totaal; dan het woord (13 px grijsbruin), één blokje per stuk (12 px, hoeken 3 px, 2 px
+   ertussen, kleur van de groep, linkt naar de whisky) en het aantal 8 px erachter. Regels 25 px van boven tot boven. */
+.cn { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); column-gap: 8px; row-gap: 4px; font-size: 15px; }
+.cn li { display: contents; }
+.cn li > * { line-height: 21px; white-space: nowrap; }
+.cn .nm { color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.cn b { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+.cn .w { font-size: 13px; color: var(--muted); }
+.cn .rij { display: flex; align-items: center; gap: 2px; height: 21px; min-width: 0; }
+.cn .rij .n { margin-left: 6px; }   /* 2 px + 6 = 8 px na het laatste blokje */
+.cn .sq { display: block; padding: 8px; margin: -8px; border-radius: 6px; flex: none; line-height: 0; }
+.cn .sq i { display: block; width: 12px; height: 12px; border-radius: 3px; transition: filter .15s; }
+.cn .sq:hover i, .cn .sq:focus-visible i { filter: brightness(1.1); }
+.cn .bl { display: block; flex: none; width: 12px; height: 12px; border-radius: 3px; transition: filter .15s; }
+.cn a.bl:hover, .cn a.bl:focus-visible { filter: brightness(1.1); }
 @media (max-width: 480px) {
   #merken-cijfers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; }
   #merken-cijfers > span:nth-child(3) { grid-column: 1 / -1; }
@@ -345,7 +341,7 @@ main.wrap { padding-bottom: 27px; }   /* 29 px zichtbaar van de laatste regel (C
 
     <div class="grafiekblok" id="collectie-blok" hidden>
       <h3><span class="l">Collectie</span><a href="collectie.html">Bekijk de collectie</a></h3>
-      <div class="tabel-wrap" id="collectie-tabel"></div>
+      <ol class="cn" id="collectie-lijst" aria-label="Collectie per groep en soort"></ol>
       <div class="cijfers" id="collectie-cijfers"></div>
     </div>
   </section>
@@ -709,9 +705,9 @@ wjKlaar.then(function (WJ) {
     if (document.fonts) document.fonts.ready.then(tekenMerken);
   }
 
-  // ---------- Collectie (sinds 20 december 2026) ----------
-  // Per groep het aantal flessen, samples en mini's; een soort die er niet is valt weg. Groepen zoals op de pagina
-  // Collectie; oude en nieuwe statussen in de sheet werken allebei.
+  // ---------- Collectie (sinds 20 december 2026; sinds 21 december 2026 blokjes in plaats van een tabel) ----------
+  // Per groep een regel per soort die er is; één blokje per fles, sample of mini. Groepen zoals op de pagina Collectie;
+  // oude en nieuwe statussen in de sheet werken allebei.
   const col = WJ.collectie || [];
   if (col.length) {
     const STATUS = [
@@ -720,17 +716,29 @@ wjKlaar.then(function (WJ) {
       { naam: "Nieuw", kleur: "#EFCB6B", past: s => /nog niet geproefd|ongeproefd|^nieuw$/.test(s) }
     ];
     const groep = c => { const s = String(c.status || "").trim().toLowerCase(); return STATUS.find(g => g.past(s)); };
-    const telC = (st, type) => col.filter(c => groep(c) && (!st || groep(c) === st) && (!type || c.type === type)).reduce((t, c) => t + c.aantal, 0);
-    const TYPES = [["Fles", "Flessen"], ["Sample", "Samples"], ["Mini", "Mini's"]].filter(([t]) => telC(null, t) > 0);
-    const cel = n => n ? n : `<span class="nul">–</span>`;
-    $("collectie-tabel").innerHTML = `<table class="ct"><thead><tr><th class="hoek">${telC(null, null)}<span class="hoek-w">totaal</span></th>${TYPES.map(([, k]) => `<th>${k}</th>`).join("")}</tr></thead><tbody>` +
-      STATUS.map(st => `<tr><td><div class="cel"><a class="stip-link" href="collectie.html#${st.naam.toLowerCase()}" aria-label="Bekijk ${st.naam} op Collectie"><span class="stip" style="background:${st.kleur}"></span></a><span>${st.naam}</span></div></td>${TYPES.map(([t]) => `<td>${cel(telC(st, t))}</td>`).join("")}</tr>`).join("") +
-      `</tbody></table>`;
+    const TYPES = [["Fles", "fles", "flessen"], ["Sample", "sample", "samples"], ["Mini", "mini", "mini's"]];
+    const telT = (l, t) => l.filter(c => c.type === t).reduce((s, c) => s + c.aantal, 0);
+    const vormWoord = c => ({ Fles: "fles", Sample: "sample", Mini: "mini" })[c.type] || "fles";
+    const toon = c => c.whisky ? c.whisky.toon : c.naam;
+    const groepen = STATUS.map(st => {
+      const lijst = col.filter(c => groep(c) === st);
+      return { ...st, lijst, n: lijst.reduce((t, c) => t + c.aantal, 0), href: "collectie.html#" + st.naam.toLowerCase() };
+    }).filter(g => g.n);
+    // Blokje per stuk (2 mini's = 2 blokjes), op naam; linkt naar de detailpagina, anders naar de groep op Collectie
+    const blokjes = (c, g) => {
+      const t = `${toon(c)} · ${vormWoord(c)}`, href = c.whisky ? `whisky.html#${c.whisky.nr}` : g.href;
+      return Array.from({ length: c.aantal }, () => `<a class="bl" style="background:${g.kleur}" href="${href}" data-tip="${esc(t)}" aria-label="${esc(t)}"></a>`).join("");
+    };
+    $("collectie-lijst").innerHTML = groepen.map(g => TYPES.filter(([t]) => telT(g.lijst, t)).map(([t, e, m], j) => {
+      const n = telT(g.lijst, t);
+      const bl = g.lijst.filter(c => c.type === t).sort((a, b) => toon(a).localeCompare(toon(b), "nl")).map(c => blokjes(c, g)).join("");
+      const kop = j === 0 ? `<span class="nm"><a class="sq" href="${g.href}" aria-label="Bekijk ${g.naam} op Collectie"><i style="background:${g.kleur}"></i></a><span>${g.naam} <b>${g.n}</b></span></span>` : `<span></span>`;
+      return `<li>${kop}<span class="w">${n === 1 ? e : m}</span><span class="rij">${bl}<b class="n">${n}</b></span></li>`;
+    }).join("")).join("");
     // Laatst geopend en Nieuwste aanwinst: hoogste nummer in de kolommen Geopend en Aankoop (leeg = valt weg).
     // De naam linkt naar de detailpagina als de whisky op Whisky's staat; fles/sample/mini erachter klein en grijs.
     const hoogsteNr = veld => col.filter(c => c[veld] != null).sort((a, b) => b[veld] - a[veld])[0];
     const laatstOpen = hoogsteNr("geopend"), nieuwste = hoogsteNr("aankoop");
-    const vormWoord = c => ({ Fles: "fles", Sample: "sample", Mini: "mini" })[c.type] || "fles";
     const colNaam = c => c.whisky ? `<a class="naam" href="whisky.html#${c.whisky.nr}">${esc(c.whisky.toon)}</a>` : esc(c.naam);
     $("collectie-cijfers").innerHTML =
       (laatstOpen ? `<span>Laatst geopend: <b>${colNaam(laatstOpen)}</b> <span class="pct">${vormWoord(laatstOpen)}</span></span>` : "") +
