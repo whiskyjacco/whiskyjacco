@@ -428,7 +428,7 @@
       const D = maak(WJ);
       const main = document.getElementById("detail");
       const kies = () => D.perNr.get(parseInt(location.hash.slice(1), 10)) || D.opNr[D.N - 1];
-      let eerste = true;
+      let eerste = true, veeg = 0;
       const teken = () => {
         const w = kies();
         document.title = `${w.toon} · WhiskyJacco`;
@@ -436,9 +436,32 @@
         requestAnimationFrame(nmRanden);
         if (!eerste) window.scrollTo({ top: 0 });
         eerste = false;
+        // Na vegen schuift de nieuwe whisky kort in beeld vanaf de kant waar hij vandaan komt
+        if (veeg && main.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+          [...main.children].forEach(el => el.animate([{ transform: `translateX(${veeg * 40}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200, easing: "ease-out" }));
+        veeg = 0;
       };
       teken();
       addEventListener("hashchange", teken);
+      // Vegen (sinds 22 december 2026): naar links = volgende, naar rechts = vorige, dezelfde whisky's als de pijlen. Telt alleen
+      // met één vinger, minstens 60 px, duidelijk meer opzij dan omhoog of omlaag en binnen 0,8 seconde. Niet vanaf de
+      // schermrand (24 px, daar zit het terug-gebaar van de telefoon) en niet op een regel die zelf zijwaarts schuift.
+      let van = null;
+      main.addEventListener("touchstart", ev => {
+        const t = ev.touches[0], regel = ev.target.closest(".nm");
+        van = ev.touches.length > 1 || t.clientX < 24 || t.clientX > innerWidth - 24 || (regel && regel.scrollWidth > regel.clientWidth + 2)
+          ? null : { x: t.clientX, y: t.clientY, op: ev.timeStamp };
+      }, { passive: true });
+      main.addEventListener("touchcancel", () => { van = null; });
+      main.addEventListener("touchend", ev => {
+        if (!van) return;
+        const t = ev.changedTouches[0], dx = t.clientX - van.x, dy = t.clientY - van.y, duur = ev.timeStamp - van.op;
+        van = null;
+        if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy) || duur > 800 || String(getSelection())) return;
+        if (window.visualViewport && visualViewport.scale > 1.05) return;   // ingezoomd: dan schuif je over de pagina
+        const pijl = main.querySelector(dx < 0 ? "a.pijl.volgende" : "a.pijl.vorige");
+        if (pijl) { veeg = dx < 0 ? 1 : -1; location.hash = pijl.hash; }
+      }, { passive: true });
       addEventListener("resize", nmRanden);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(nmRanden);
       document.addEventListener("scroll", ev => { if (ev.target.matches && ev.target.matches(".nieuw .nm")) nmRand(ev.target); }, true);

@@ -30,8 +30,12 @@
 /* Detailpagina van één whisky (sinds 24 oktober 2026; gekozen in WJ testvoorbeeld, opzet "Kort"). Welke whisky: het nummer
    achter # (whisky.html#237). Alle letters, maten en kleuren komen al elders op de site voor (gemeten op 360 px). */
 main.wrap { padding-top: 0; padding-bottom: 29px; }   /* 29 px tot de voet, zoals overal */
+/* Vegen naar de vorige of volgende whisky (whisky.js): het inschuiven mag de pagina niet breder maken, en op een telefoon
+   doet de browser zelf niets met zijwaarts vegen */
+main.wrap { overflow-x: clip; }
+@media (pointer: coarse) { html { overscroll-behavior-x: none; } }
 .blok { padding-top: 20px; }
-.blok.bovenaan { padding-top: 24px; }                 /* 29 px van de kleurschaal tot de letters van de kop, zoals Collectie en Proeverijen (kop 24 px) */
+.blok.bovenaan { padding-top: 15px; }                 /* 20 px van de kleurschaal van het menu tot de letters van Merk (sinds 22 december 2026; daarvoor 29 px, zoals Collectie en Proeverijen) */
 /* Kopjes zoals op Home */
 .blok > h2 { margin: 0 0 10px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
 .blok > h2 .k { font-family: var(--display); font-size: 28px; font-weight: 700; line-height: 1.05; letter-spacing: .04em; text-transform: uppercase; text-wrap: balance; }
@@ -42,34 +46,41 @@ main.wrap { padding-top: 0; padding-bottom: 29px; }   /* 29 px tot de voet, zoal
 .klein { font-size: 13px; color: var(--muted); }
 main b { font-weight: 700; }                          /* vette getallen 15 px 700, zoals de cijfers op Home */
 
-/* Begin van de pagina (sinds 25 oktober 2026; daarvoor het label zoals op Top): de naam als kopje in drie regels, zoals de
-   regels op het label maar links en in de maat van de kopjes: Merk 28 px, Merk 2 20 px, Merk 3 16 px (Barlow Condensed vet,
-   hoofdletters), donkere streep eronder; pijlen naar vorige en volgende rechts, koperbruin, aantikvlak 44 px */
-.blok > h2.kop { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px; }
-.kop .regels { display: flex; flex-direction: column; gap: 2px; font-family: var(--display); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; text-wrap: balance; }
+/* Begin van de pagina (sinds 25 oktober 2026): de naam als kopje in drie regels, in de maat van de kopjes: Merk 28 px,
+   Merk 2 20 px, Merk 3 16 px (Barlow Condensed vet, hoofdletters), kleurschaal eronder. Sinds 22 december 2026 in het
+   midden, over de hele breedte: Merk 2 en Merk 3 passen op 360 px altijd op één regel, en Merk ook, behalve The Singleton Of
+   Dufftown en Three Scottish Brothers. De pijlen staan op de kantlijn. Het staande kleurbalkje voor de naam is daarmee weg. */
+.blok > h2.kop { display: block; position: relative; padding-bottom: 0; border-bottom: 0; }
+/* Onder de naam de liggende kleurschaal over de hele breedte, 4 px dik zoals het balkje voor elke whisky, in plaats van de
+   donkere streep (alleen hier; de andere kopjes houden de donkere streep).
+   Zichtbaar 15 px onder de naam (20 px erboven) */
+.kop::after { content: ""; display: block; height: 4px; margin-top: 12.5px; border-radius: 2px; background: var(--schaal); }
+.kop .regels { display: flex; flex-direction: column; gap: 2px; font-family: var(--display); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; text-align: center; text-wrap: balance; }
 .kop .regels > span { display: block; line-height: 1.05; }
-/* Kleurbalkje voor de naam zoals voor elke whisky op Whisky's, Collectie, Proeverijen en Recent (sinds 25 oktober 2026): de
-   staande kleurschaal (boven licht, onder donker), 4 px breed, 8 px tot de naam (die op 12 px begint), 2 px binnen de regels */
-.kop .regels { position: relative; padding-left: 12px; }
-.kop .regels::before { content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 4px; border-radius: 2px; background: var(--schaal-v); }
-.kop .merk { font-size: 28px; }
+.kop .merk { font-size: 28px; padding-inline: 14px; }   /* 7 px pijltje + 7 px ruimte */
 /* Kleur (sinds 25 oktober 2026, variant D uit WJ testvoorbeeld, pagina Kleur): Merk donkerbruin, Merk 2 amber (zoals GEPROEFD
    op Home), Merk 3 grijsbruin */
 .kop .lft { font-size: 20px; color: var(--amber); }
 .kop .rest { font-size: 16px; color: var(--muted); }
-.kop .pijlen { display: flex; flex: none; margin: -10px -12px 0 0; }
-.kop .pijl { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--bar); transition: color .15s; }
+/* Pijlen (sinds 22 december 2026, opzet 8 uit WJ testvoorbeeld, pagina Pijlen): klein (7 × 12 px) en licht beigegrijs, precies
+   op de kantlijn (gelijk met de kleurschaal eronder), altijd op halve hoogte van de hele naam (Merk tot en met de laatste regel). Aantikvlak
+   44 px breed en 12 px hoger en lager dan de naam */
+.kop .pijl { position: absolute; top: 4.5px; bottom: 18px; width: 44px; display: flex; align-items: center; color: var(--btn-off); transition: color .15s; }
+.kop .pijl::before { content: ""; position: absolute; inset: -12px 0; }
+.kop .pijl.vorige { left: -20px; padding-left: 15.8px; }
+.kop .pijl.volgende { right: -20px; padding-right: 15.8px; justify-content: flex-end; }
 .kop .pijl.leeg { visibility: hidden; }
-.kop .pijl svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-@media (hover: hover) { .kop a.pijl:hover { color: var(--ink); } }
+.kop .pijl svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .kop a.pijl:hover { color: var(--bar); } }
 
-/* Over deze whisky: naam en waarde, met een lijntje zoals tussen de whisky's */
+/* Over deze whisky: naam en waarde, met een lijntje zoals tussen de whisky's. Regels 30 px van boven tot boven
+   (sinds 22 december 2026; daarvoor 38 px) */
 .feiten { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 16px; font-size: 15px; }
-.feiten dt { color: var(--muted); padding: 8px 0; border-bottom: 1px solid var(--line); }
+.feiten dt { color: var(--muted); padding: 4px 0; border-bottom: 1px solid var(--line); }
 /* De naamkolom is altijd zo breed als "Gedistilleerd" (het langste woord), ook als die regel er niet is, zodat de waarden op
    elke detailpagina op dezelfde plek beginnen (sinds 25 oktober 2026). Onzichtbaar, helemaal onderaan in kolom 1, 0 px hoog. */
 .feiten::after { content: "Gedistilleerd"; grid-column: 1; grid-row: 99; height: 0; overflow: hidden; visibility: hidden; }
-.feiten dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.feiten dd { margin: 0; padding: 4px 0; border-bottom: 1px solid var(--line); font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
 .feiten dd .klein { font-weight: 400; }
 .feiten a { color: var(--amber); font-weight: 500; }
 .feiten dd .labels { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -160,10 +171,10 @@ main b { font-weight: 700; }                          /* vette getallen 15 px 70
 <div id="tip" role="tooltip"></div>
 
 <footer class="site-foot"><div class="wrap"><span class="voet-merk">WhiskyJacco © Jacco van der Vliet</span></div></footer>
-<script src="assets/data.js?v=2026-12-21-1200"></script>
-<script src="assets/bron.js?v=2026-12-21-1200"></script>
-<script src="assets/wj.js?v=2026-12-21-1200"></script>
-<script src="assets/whisky.js?v=2026-12-21-1200"></script>
+<script src="assets/data.js?v=2026-12-22-1720"></script>
+<script src="assets/bron.js?v=2026-12-22-1720"></script>
+<script src="assets/wj.js?v=2026-12-22-1720"></script>
+<script src="assets/whisky.js?v=2026-12-22-1720"></script>
 <script>WJW.start();</script>
 </body>
 </html>
