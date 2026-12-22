@@ -11,14 +11,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=2026-10-24-2050">
+<link rel="stylesheet" href="assets/style.css?v=2026-12-22-1835">
 <link rel="icon" type="image/png" href="assets/hert-goud-2048-vierkant.png">
 <link rel="apple-touch-icon" href="assets/hert-goud-2048-vierkant.png">
 <style>
 /* Opbouw zoals Home: groot getal met twee regels ernaast, kleurlijntje eronder, dan een kop met streep.
    "404" in dezelfde maat als het getal op Home (98 px), "GLAS / LEEG" zoals "WHISKY'S / GEPROEFD" (tweede regel amber).
    De tekst heeft hier een vaste maat (44,9 px, de grootste die Home gebruikt), want de woorden zijn kort. */
-.hero { display: flex; align-items: stretch; gap: 20px; padding-block: 16px 0; }
+.hero { display: flex; align-items: stretch; gap: 20px; padding-block: 7px 0; }   /* 20 px zichtbaar onder de kleurschaal, zoals Home */
 .hero > * { --F: 98px; --T: 44.9px; }
 .hero .big { font-family: var(--display); font-weight: 700; font-size: var(--F); line-height: .8; flex: none; letter-spacing: .06em; }
 .hero p { margin: 0 0 calc(-.05 * var(--T)); padding: calc(.1 * var(--F) - .142 * var(--T)) 0 0; min-width: 0; display: grid; font-family: var(--display); font-weight: 700; font-size: var(--T); line-height: .9; text-transform: uppercase; letter-spacing: .04em; }
@@ -28,7 +28,7 @@
 .scheiding::before { content: ""; flex: none; width: var(--getal-b, 120px); height: 6px; border-radius: 3px; background: var(--schaal); }
 .scheiding::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
-section.blok { padding-top: 20px; }
+section.blok { padding-top: 15px; }
 .blok h2 { margin: 0 0 10px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); }
 .blok h2 .k { font-family: var(--display); font-size: 28px; font-weight: 700; line-height: 1.05; letter-spacing: .04em; text-transform: uppercase; }
 /* Lopende tekst zoals op de detailpagina: 15 px */
@@ -47,10 +47,10 @@ section.blok { padding-top: 20px; }
 .naar { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 16px; }
 .naar a { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; font-weight: 500; color: var(--amber); }
 .naar a:hover { color: var(--ink); }
-main.wrap { padding-bottom: 19px; }
+main.wrap { padding-bottom: 10px; }
 /* Korte pagina: de voet staat onderaan het scherm, niet halverwege */
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
-body > main { flex: 1 0 auto; width: 100%; }   /* 29 px zichtbaar tot de voet (de links zijn 40 px hoog met de tekst in het midden) */
+body > main { flex: 1 0 auto; width: 100%; }   /* minstens 20 px zichtbaar tot de voet (de links zijn 40 px hoog met de tekst in het midden) */
 </style>
 </head>
 <body>

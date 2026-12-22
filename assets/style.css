@@ -113,13 +113,16 @@ html { scroll-padding-top: var(--top-h, 64px); }
 @media (max-width: 560px) { .kop { gap: 14px; } .kop .hert { height: 84px; } }
 
 /* Kopjes per groep */
-main.wrap { padding-block: 4px 29px; }   /* onder 29 px zichtbare ruimte tot de voet, op elke pagina, gelijk aan boven (sinds 16 oktober 2026; eerst 48) */
+main.wrap { padding-block: 4px 20px; }   /* onder 20 px zichtbare ruimte tot de voet, op elke pagina, gelijk aan boven (sinds 22 december 2026; daarvoor 29, eerst 48) */
 .group { scroll-margin-top: var(--bar-h, 16px); }
+/* 20 px zichtbaar tussen het lijntje van de vorige groep en de letters (sinds 22 december 2026; was 25) */
 .group h2 {
-  margin: 20px 0 0; padding-bottom: 4px;
+  margin: 15px 0 0; padding-bottom: 4px;
   border-bottom: 2px solid var(--ink);
   display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px;
 }
+/* Eerste kop op Top, Collectie en Proeverijen: 20 px zichtbaar van de kleurschaal tot de letters (sinds 22 december 2026; was 29) */
+main.wrap > .group:first-child > h2 { margin-top: 11px; }
 /* Groepskop: zelfde stijl als de kopjes op Home (28 px, hoofdletters, letterafstand .04em) */
 .group h2 .l { font-family: var(--display); font-size: 28px; font-weight: 700; line-height: 1.05; letter-spacing: .04em; text-transform: uppercase; text-wrap: balance; }
 .group h2 .n { font-size: 15px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }

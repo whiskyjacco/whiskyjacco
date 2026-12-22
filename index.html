@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=2026-10-24-2050">
+<link rel="stylesheet" href="assets/style.css?v=2026-12-22-1835">
 <link rel="icon" type="image/png" href="assets/hert-goud-2048-vierkant.png">
 <link rel="apple-touch-icon" href="assets/hert-goud-2048-vierkant.png">
 <!-- Deelgegevens (sinds 24 oktober 2026): tekst en plaatje als een link naar deze pagina wordt gedeeld (WhatsApp, iMessage,
@@ -45,7 +45,7 @@
    Daarvoor (16:40–17:25) bepaalde de tekst de grootte (telefoon: hele breedte, 94 px op 360 px; breed scherm tot
    106 px). Ook geprobeerd: getal 102 px met de tekst over de hele hoogte verdeeld, en getal 139 px; beide met te
    veel ruimte tussen WHISKY'S en GEPROEFD. */
-.hero { display: flex; align-items: stretch; gap: 20px; padding-block: 16px 0; }
+.hero { display: flex; align-items: stretch; gap: 20px; padding-block: 7px 0; }   /* 20 px zichtbaar onder de kleurschaal (was 29) */
 .hero > * { --F: 98px; --T: var(--T-js, 40px); }
 .scheiding { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
 /* Kleurlijntje precies zo breed als de inkt van het getal, op elk scherm (sinds 12 oktober 2026; daarvoor 120 px).
@@ -68,11 +68,12 @@
 .hero p span:last-child { color: var(--amber); align-self: end; }
 
 
-section.blok { padding-top: 20px; }
-main.wrap { padding-bottom: 27px; }   /* 29 px zichtbaar van de laatste regel (Collectie) tot de voet (sinds 20 december 2026; daarvoor 14,5 px onder de knop bij Land) */
-/* Merken staat onder Land: de knop "Toon meer" is 40 px hoog met de tekst in het midden, dus 9,5 px minder boven Merken,
-   zodat het ook hier 19 px is van de laatste tekst tot de volgende kop */
-#merken-blok { padding-top: 10.5px; }
+/* Tussen de blokken 20 px zichtbaar, van het laatste zichtbare tot de letters van de volgende kop (sinds 22 december 2026; was 25 tot 28) */
+section.blok { padding-top: 15px; }
+main.wrap { padding-bottom: 18px; }   /* 20 px zichtbaar van de laatste regel (Collectie) tot de voet (sinds 22 december 2026; daarvoor 29) */
+/* Merken staat onder Land: de knop "Toon meer" is 40 px hoog met de tekst in het midden, dus minder ruimte boven Merken,
+   zodat het ook hier 20 px is van de laatste tekst tot de letters van de volgende kop */
+#merken-blok { padding-top: 2.2px; }
 /* Kopje Recent (sinds 22 oktober 2026; was Nieuw, dat woord is nu een groep op Collectie): zelfde stijl als Soort, ABV en Leeftijd (hoofdletters, vet, streep eronder) */
 .blok h2 { margin: 0 0 10px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
 .blok h2 .k { font-family: var(--display); font-size: 28px; font-weight: 700; line-height: 1.05; letter-spacing: .04em; text-transform: uppercase; }
@@ -82,7 +83,7 @@ main.wrap { padding-bottom: 27px; }   /* 29 px zichtbaar van de laatste regel (C
 
 /* Grafieken: Soort, Leeftijd, ABV en Land, live berekend */
 
-.grafiekblok { padding-top: 20px; }
+.grafiekblok { padding-top: 12.8px; }
 .grafiekblok h3 { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
 .grafiekblok h3 .l { font-family: var(--display); font-size: 28px; font-weight: 700; line-height: 1.05; text-transform: uppercase; letter-spacing: .04em; }
 .grafiekblok h3 a { font-size: 15px; font-weight: 500; color: var(--amber); }

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=2026-10-24-2050">
+<link rel="stylesheet" href="assets/style.css?v=2026-12-22-1835">
 <link rel="icon" type="image/png" href="assets/hert-goud-2048-vierkant.png">
 <link rel="apple-touch-icon" href="assets/hert-goud-2048-vierkant.png">
 <!-- Deelgegevens (sinds 24 oktober 2026): tekst en plaatje als een link naar deze pagina wordt gedeeld (WhatsApp, iMessage,
@@ -29,13 +29,17 @@
 <style>
 /* Detailpagina van één whisky (sinds 24 oktober 2026; gekozen in WJ testvoorbeeld, opzet "Kort"). Welke whisky: het nummer
    achter # (whisky.html#237). Alle letters, maten en kleuren komen al elders op de site voor (gemeten op 360 px). */
-main.wrap { padding-top: 0; padding-bottom: 29px; }   /* 29 px tot de voet, zoals overal */
+main.wrap { padding-top: 0; padding-bottom: 19px; }   /* 20 px tot de voet, zoals overal */
 /* Vegen naar de vorige of volgende whisky (whisky.js): het inschuiven mag de pagina niet breder maken, en op een telefoon
    doet de browser zelf niets met zijwaarts vegen */
 main.wrap { overflow-x: clip; }
 @media (pointer: coarse) { html { overscroll-behavior-x: none; } }
-.blok { padding-top: 20px; }
-.blok.bovenaan { padding-top: 15px; }                 /* 20 px van de kleurschaal van het menu tot de letters van Merk (sinds 22 december 2026; daarvoor 29 px, zoals Collectie en Proeverijen) */
+/* Tussen de blokken 20 px zichtbaar, van het laatste zichtbare tot de letters van de volgende kop (sinds 22 december 2026;
+   was 25 tot 28). Na tekst of balken 12,5 px; na een lijst met een lijntje eronder (gegevens, whisky's van het merk) 15 px */
+.blok { padding-top: 12.5px; }
+.blok.bovenaan + .blok { padding-top: 15px; }
+.blok:has(> .nieuw:last-child) + .blok { padding-top: 15px; }
+.blok.bovenaan { padding-top: 15px; }                 /* 20 px van de kleurschaal van het menu tot de letters van Merk (sinds 22 december 2026, zoals op elke pagina; daarvoor 29 px) */
 /* Kopjes zoals op Home */
 .blok > h2 { margin: 0 0 10px; padding-bottom: 4px; border-bottom: 2px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
 .blok > h2 .k { font-family: var(--display); font-size: 28px; font-weight: 700; line-height: 1.05; letter-spacing: .04em; text-transform: uppercase; text-wrap: balance; }
