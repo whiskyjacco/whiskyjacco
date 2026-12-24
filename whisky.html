@@ -53,7 +53,10 @@ main b { font-weight: 700; }
    Zichtbaar 15 px onder de naam (20 px erboven) */
 .kop::after { content: ""; display: block; height: 4px; margin-top: 12.5px; border-radius: 2px; background: var(--schaal); }
 .kop .regels { display: flex; flex-direction: column; gap: 2px; font-family: var(--display); font-weight: 700; text-transform: uppercase; text-align: center; text-wrap: balance; }
-.kop .regels > span { display: block; line-height: 1.05; letter-spacing: .04em; }   /* per regel, zoals de kopjes op Home */
+/* De naam linkt naar Whiskybase (sinds 24 december 2026): geen streepje of andere kleur; alleen de letters zelf zijn klikbaar */
+.kop a.regels { width: fit-content; max-width: 100%; margin-inline: auto; color: inherit; text-decoration: none; }
+.kop a.regels:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 3px; }
+.kop .regels > span:not(.sr) { display: block; line-height: 1.05; letter-spacing: .04em; }   /* per regel, zoals de kopjes op Home */
 .kop .merk { font-size: 28px; padding-inline: 14px; }   /* 7 px pijltje + 7 px ruimte */
 /* Kleur (sinds 25 oktober 2026, variant D uit WJ testvoorbeeld, pagina Kleur): Merk donkerbruin, Merk 2 amber (zoals GEPROEFD
    op Home), Merk 3 grijsbruin */
@@ -77,7 +80,6 @@ main b { font-weight: 700; }
 /* Openingszin met het staande kleurbalkje (4 px + 8 px), zoals elke whiskyregel */
 .balkje { position: relative; padding-left: 12px; }
 .balkje::before { content: ""; position: absolute; left: 0; top: 3px; bottom: 3px; width: 4px; border-radius: 2px; background: var(--schaal-v); }
-.balkje .wb { font-size: 13px; color: var(--amber); font-weight: 500; text-underline-offset: 2px; }   /* zoals WB bij Recent op Home (sinds 24 december 2026, 19:07; was 15 px) */
 
 /* Proefnotities: kleine kop in de letter van Merk 3, met de kleurschaal van 2 px eronder (de helft van die onder de naam) */
 .kleinkop { position: relative; margin: 0 0 8px; padding-bottom: 8px; line-height: 1.05; }
@@ -116,7 +118,7 @@ main b { font-weight: 700; }
 <script src="assets/bron.js?v=2026-12-24-1900"></script>
 <script src="assets/wj.js?v=2026-12-24-1900"></script>
 <script src="assets/notities.js?v=2026-12-24-1900"></script>
-<script src="assets/whisky.js?v=2026-12-24-1900"></script>
+<script src="assets/whisky.js?v=2026-12-24-2050"></script>
 <script>WJW.start();</script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 // WhiskyJacco · detailpagina van één whisky (whisky.html#237). Nieuwe opzet sinds 24 december 2026, stap voor stap gekozen in
-// WJ testvoorbeeld (menu-item Notities): de naam met pijlen, het karakter, de openingszin met kleurbalkje en WB, de achtergrond,
+// WJ testvoorbeeld (menu-item Notities): de naam met pijlen, het karakter, de openingszin met kleurbalkje, de achtergrond,
 // de proefnotities (Kleur, Neus, Smaak, Afdronk) en de labels. Teksten: assets/notities.js, op Nr. Zonder teksten vallen karakter
 // en achtergrond weg en blijven de vier woorden van de proefnotities leeg staan (keuze Jacco: elke whisky dezelfde opzet).
 // De vorige opzet (gegevens, In het kort, merk, Sterkte, Leeftijd) staat in de geschiedenis op GitHub (91d6ae8).
@@ -43,7 +43,7 @@
       : `<span class="pijl ${kant} leeg" aria-hidden="true"></span>`;
   }
   // De naam als kopje in drie regels: Merk (28 px), Merk 2 (20 px) en Merk 3 (16 px), met de kleurschaal eronder. Een lege kolom
-  // valt weg. Zonder Merk in de sheet (nieuwe whisky): merk uit de naam, leeftijd, rest.
+  // valt weg. De hele naam is een link naar Whiskybase, zonder dat je dat ziet (sinds 24 december 2026, 20:45). Zonder Merk in de sheet (nieuwe whisky): merk uit de naam, leeftijd, rest.
   function kop(w, D) {
     let regels;
     if (w.merkUitSheet) regels = [["merk", w.merk], ["lft", w.merk2], ["rest", w.merk3]].filter(([, r]) => r);
@@ -55,7 +55,7 @@
       if (rest) regels.push(["rest", rest]);
     }
     const i = D.opAZ.indexOf(w);
-    return `<h2 class="kop"><span class="regels">${regels.map(([k, r]) => `<span class="${k}">${esc(r)}</span>`).join("")}</span><span class="pijlen">${pijl(D.opAZ[i - 1], "vorige")}${pijl(D.opAZ[i + 1], "volgende")}</span></h2>`;
+    return `<h2 class="kop">${w.wb ? `<a class="regels" href="${w.wb}" target="_blank" rel="noopener" title="Bekijk op Whiskybase">` : `<span class="regels">`}${regels.map(([k, r]) => `<span class="${k}">${esc(r)}</span>`).join("")}${w.wb ? `<span class="sr"> op Whiskybase</span></a>` : "</span>"}<span class="pijlen">${pijl(D.opAZ[i - 1], "vorige")}${pijl(D.opAZ[i + 1], "volgende")}</span></h2>`;
   }
 
   const SOORT_WOORD = { "Single Malt": ["single malt", "single malts"], "Blended Malt": ["blended malt", "blended malts"], "Blend": ["blend", "blends"],
@@ -73,8 +73,8 @@
   const eersteZin = w => `<b>${esc(w.toon)}</b> is een ${esc(soortWoord(w.soort, 1))} uit ${herkomst(w)}. Hij is ${opsom([
     w.vintage ? `in ${w.vintage} gedistilleerd` : "", w.leeftijd ? `${w.leeftijd} jaar gerijpt` : "", `gebotteld op ${abv1(w.abv)}`].filter(Boolean))}.`;
 
-  // Nummer klein en grijs voor de naam, WB (link naar Whiskybase) achter de zin
-  const kern = w => `<p class="tekst balkje"><span class="klein">#${w.nr}</span> ${eersteZin(w)}${w.wb ? ` <a class="wb" href="${w.wb}" target="_blank" rel="noopener" aria-label="Bekijk ${esc(w.naam)} op Whiskybase">WB</a>` : ""}</p>`;
+  // Nummer klein en grijs voor de naam
+  const kern = w => `<p class="tekst balkje"><span class="klein">#${w.nr}</span> ${eersteZin(w)}</p>`;
   const alinea = (t, klas) => t ? `<p class="tekst${klas || ""}">${esc(t)}</p>` : "";
   function notities(n) {
     const leeg = !DELEN.some(([, k]) => n[k]);   // nog geen notities: alle vier de woorden blijven staan; anders valt een leeg onderdeel weg
