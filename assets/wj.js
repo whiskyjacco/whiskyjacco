@@ -157,7 +157,8 @@
     const plekHtml = x => x.regio && x.land === "Schotland" ? regioTekst(x) : x.land ? landTekst(x.land) : "";
     function meta(w) {
       const plek = w.regio && w.land === "Schotland" ? regioTekst(w) : landTekst(w.land);
-      return `<span class="meta"><span>#${w.nr}</span><span>${esc(w.soort)}</span>${plek}<span>${abvText(w.abv)}</span>${w.wb ? `<i class="stip" aria-hidden="true">·</i><a class="wb" href="${w.wb}" target="_blank" rel="noopener" aria-label="Bekijk ${esc(w.naam)} op Whiskybase">WB</a>` : ""}</span>`;
+      // Geen WB meer in de regel (sinds 24 december 2026): de naam gaat naar de detailpagina en daar linkt de naam naar Whiskybase
+      return `<span class="meta"><span>#${w.nr}</span><span>${esc(w.soort)}</span>${plek}<span>${abvText(w.abv)}</span></span>`;
     }
 
     return window.WJ = {

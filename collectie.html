@@ -53,9 +53,9 @@
 <main class="wrap" id="lijst"></main>
 
 <footer class="site-foot"><div class="wrap"><span class="voet-merk">WhiskyJacco © Jacco van der Vliet</span></div></footer>
-<script src="assets/data.js?v=2026-12-24-1900"></script>
-<script src="assets/bron.js?v=2026-12-24-1900"></script>
-<script src="assets/wj.js?v=2026-12-24-1900"></script>
+<script src="assets/data.js?v=2026-12-24-2100"></script>
+<script src="assets/bron.js?v=2026-12-24-2100"></script>
+<script src="assets/wj.js?v=2026-12-24-2100"></script>
 <script>
 wjKlaar.then(function (WJ) {
   const { collectie, esc, abvText, vergelijk, regel } = WJ;
@@ -84,6 +84,8 @@ wjKlaar.then(function (WJ) {
   // Whiskyregel zoals elders (wj.js), maar met fles/sample op de plek van "#nummer"
   const collectieRegel = c => regel(c.whisky, { zonder: ["Collectie"] }).replace(`<span>#${c.whisky.nr}</span>`, aantalNoot(c));
 
+  // Een whisky die nog niet op Whisky's staat (Nieuw) heeft geen detailpagina: daar linkt de naam naar Whiskybase, in dezelfde
+  // stijl als de andere namen (sinds 24 december 2026; daarvoor WB in de gegevensregel). Zonder Whiskybase-nummer gewone tekst.
   document.getElementById("lijst").innerHTML = STATUSSEN.map(({ id, kop }) => {
     const items = collectie.filter(c => groepVan(c) === id).sort((a, b) => vergelijk(a.naam, b.naam));
     if (!items.length) return "";
@@ -91,8 +93,8 @@ wjKlaar.then(function (WJ) {
       <h2><span class="l">${kop}</span><span class="n">${telTekst(items)}</span></h2>
       <ul class="wl">${items.map(c => c.whisky
         ? collectieRegel(c)
-        : `<li><span class="name">${esc(WJ.kaal(c.naam, c.vintage, c.sr))}</span>
-             <span class="meta">${[aantalNoot(c), c.soort ? `<span>${esc(c.soort)}</span>` : "", WJ.plekHtml(c), c.abv != null ? `<span>${abvText(c.abv)}</span>` : "", c.wb ? `<i class="stip" aria-hidden="true">·</i><a class="wb" href="${c.wb}" target="_blank" rel="noopener" aria-label="Bekijk ${esc(c.naam)} op Whiskybase">WB</a>` : ""].join("")}</span>
+        : `<li><span class="name">${c.wb ? `<a class="naam" href="${c.wb}" target="_blank" rel="noopener" title="Bekijk op Whiskybase">${esc(WJ.kaal(c.naam, c.vintage, c.sr))}</a>` : esc(WJ.kaal(c.naam, c.vintage, c.sr))}</span>
+             <span class="meta">${[aantalNoot(c), c.soort ? `<span>${esc(c.soort)}</span>` : "", WJ.plekHtml(c), c.abv != null ? `<span>${abvText(c.abv)}</span>` : ""].join("")}</span>
              ${WJ.losseTags(c).length ? `<span class="tags">${WJ.losseTags(c).map(t => WJ.tagHtml(c, t)).join("")}</span>` : ""}</li>`).join("")}
       </ul>
     </section>`;

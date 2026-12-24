@@ -235,7 +235,7 @@ main.wrap { padding-bottom: 18px; }   /* 20 px zichtbaar van de laatste regel (C
 
 /* Nieuw: compacte lijst, één regel per whisky: kleurstreepje, naam, dan soort · land · ABV en eventuele labels
    (geen #nummer meer sinds 12 oktober 2026; de naam begint op 16 px, net als op Whisky's).
-   Ook op een telefoon alles op één regel: naam, soort · land · ABV · WB en de labels. Past het niet, dan schuif je de
+   Ook op een telefoon alles op één regel: naam, soort · land · ABV en de labels. Past het niet, dan schuif je de
    regel opzij (geen … meer); een zachte vervaging aan de rand laat zien dat er meer staat. Het streepje blijft staan. */
 .nieuw { list-style: none; margin: 0; padding: 0; }
 /* De ruimte boven en onder zit in de naam zelf (niet in de regel), zodat je overal tussen de twee lijntjes kunt schuiven */
@@ -254,10 +254,6 @@ main.wrap { padding-bottom: 18px; }   /* 20 px zichtbaar van de laatste regel (C
 .nieuw .nm.meer-l { --l: 20px; }   /* er staat tekst links (al geschoven) */
 .nieuw .nm small { font-weight: 400; font-size: 13px; color: var(--muted); margin-left: 8px; font-variant-numeric: tabular-nums; }
 .nieuw .nm small span + span::before { content: " · "; }
-.nieuw .nm small .stip { font-style: normal; font-weight: 400; color: var(--muted); }
-.nieuw .nm small .wb { color: var(--amber); font-weight: 500; text-decoration: none; }
-.nieuw .nm small .wb span { text-decoration: underline; text-underline-offset: 2px; }
-.nieuw .nm small .wb:hover { color: var(--ink); }
 .nieuw .nm .tag + .tag { margin-left: 4px; }
 /* Labels zoals op Whisky's (12 px, 3 px boven en onder, 10 px opzij), alleen achter de gegevens op dezelfde regel */
 .nieuw .nm .tag { display: inline-block; margin: -4px 0 -4px 8px; vertical-align: middle; line-height: 1.4; }   /* 22,8 px hoog, net als op Whisky's; de regel blijft 20 px */
@@ -350,9 +346,9 @@ main.wrap { padding-bottom: 18px; }   /* 20 px zichtbaar van de laatste regel (C
 <div id="tip" role="tooltip"></div>
 
 <footer class="site-foot"><div class="wrap"><span class="voet-merk">WhiskyJacco © Jacco van der Vliet</span></div></footer>
-<script src="assets/data.js?v=2026-12-24-1900"></script>
-<script src="assets/bron.js?v=2026-12-24-1900"></script>
-<script src="assets/wj.js?v=2026-12-24-1900"></script>
+<script src="assets/data.js?v=2026-12-24-2100"></script>
+<script src="assets/bron.js?v=2026-12-24-2100"></script>
+<script src="assets/wj.js?v=2026-12-24-2100"></script>
 <script>
 wjKlaar.then(function (WJ) {
   const { whiskys, esc, slug, abvText, LABEL_VAN_TAG } = WJ;
@@ -422,7 +418,7 @@ wjKlaar.then(function (WJ) {
 
   // Recent: de vijf hoogste nummers (de laatst geproefde whisky's)
   $("laatst").innerHTML = [...whiskys].sort((a, b) => b.nr - a.nr).slice(0, 5).map(w => `<li>
-      <span class="nm"><a class="naam" href="whisky.html#${w.nr}">${esc(w.toon)}</a><small><span>${esc(w.soort)}</span>${WJ.plekHtml(w)}<span>${esc(abvText(w.abv))}</span>${w.wb ? `<i class="stip" aria-hidden="true"> · </i><a class="wb" href="${w.wb}" target="_blank" rel="noopener" aria-label="Bekijk ${esc(w.naam)} op Whiskybase"><span>WB</span></a>` : ""}</small>${w.tags.map(t => WJ.tagHtml(w, t)).join("")}</span>
+      <span class="nm"><a class="naam" href="whisky.html#${w.nr}">${esc(w.toon)}</a><small><span>${esc(w.soort)}</span>${WJ.plekHtml(w)}<span>${esc(abvText(w.abv))}</span></small>${w.tags.map(t => WJ.tagHtml(w, t)).join("")}</span>
     </li>`).join("");
 
   // Schuifbare regels bij Nieuw: vervaging aan de kant waar nog tekst staat
