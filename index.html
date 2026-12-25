@@ -346,9 +346,9 @@ main.wrap { padding-bottom: 18px; }   /* 20 px zichtbaar van de laatste regel (C
 <div id="tip" role="tooltip"></div>
 
 <footer class="site-foot"><div class="wrap"><span class="voet-merk">WhiskyJacco © Jacco van der Vliet</span></div></footer>
-<script src="assets/data.js?v=2026-12-24-2100"></script>
-<script src="assets/bron.js?v=2026-12-24-2100"></script>
-<script src="assets/wj.js?v=2026-12-24-2100"></script>
+<script src="assets/data.js?v=2026-12-25-1600"></script>
+<script src="assets/bron.js?v=2026-12-25-1600"></script>
+<script src="assets/wj.js?v=2026-12-25-1600"></script>
 <script>
 wjKlaar.then(function (WJ) {
   const { whiskys, esc, slug, abvText, LABEL_VAN_TAG } = WJ;
@@ -734,8 +734,8 @@ wjKlaar.then(function (WJ) {
     }).join("")).join("");
     // Laatst geopend en Nieuwste aanwinst: hoogste nummer in de kolommen Geopend en Aankoop (leeg = valt weg).
     // De naam linkt naar de detailpagina als de whisky op Whisky's staat; fles/sample/mini erachter klein en grijs.
-    const hoogsteNr = veld => col.filter(c => c[veld] != null).sort((a, b) => b[veld] - a[veld])[0];
-    const laatstOpen = hoogsteNr("geopend"), nieuwste = hoogsteNr("aankoop");
+    const hoogsteNr = (veld, lijst = col) => lijst.filter(c => c[veld] != null).sort((a, b) => b[veld] - a[veld])[0];
+    const laatstOpen = hoogsteNr("geopend"), nieuwste = hoogsteNr("aankoop", WJ.aankopen);   // aanwinst: ook als hij al op is (status Op)
     const colNaam = c => c.whisky ? `<a class="naam" href="whisky.html#${c.whisky.nr}">${esc(c.whisky.toon)}</a>` : esc(c.naam);
     $("collectie-cijfers").innerHTML =
       (laatstOpen ? `<span>Laatst geopend: <b>${colNaam(laatstOpen)}</b> <span class="pct">${vormWoord(laatstOpen)}</span></span>` : "") +

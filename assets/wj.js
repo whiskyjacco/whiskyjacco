@@ -92,7 +92,9 @@
     // Aankoop en Geopend: volgnummers (hoogste = nieuwste aanwinst / laatst geopend); leeg = null
     // Regio (kolom Regio in Collectie, sinds 23 oktober 2026): voor regels die (nog) niet op Whisky's staan; staat de whisky
     // wel op Whisky's, dan geldt de regio van Whisky's
-    const collectie = D.collectie.map(([naam, status, aantal, land, soort, abv, type, aankoop, geopend, vintage, sr, wb, regio]) => {
+    // Status "Op" (sinds 25 december 2026): de fles is leeg. Zo'n regel telt nergens meer mee in de collectie (geen groep, geen
+    // aantal, geen label), maar blijft in aankopen staan, zodat Home hem nog als Nieuwste aanwinst kan tonen.
+    const aankopen = D.collectie.map(([naam, status, aantal, land, soort, abv, type, aankoop, geopend, vintage, sr, wb, regio]) => {
       const w = vind(naam, vintage, sr);
       return {
         naam, status, aantal, type: type === "Sample" || type === "Mini" ? type : "Fles", whisky: w || null,
@@ -104,6 +106,7 @@
         wb: /^\d+$/.test(String(wb || "").trim()) ? WHISKYBASE + String(wb).trim() : null
       };
     });
+    const collectie = aankopen.filter(c => String(c.status || "").trim().toLowerCase() !== "op");
     const inCollectie = new Set(collectie.map(c => c.whisky).filter(Boolean));
 
     // Labels: knop op de Whisky's-pagina, label onder de whisky, en waar dat label naartoe linkt
@@ -162,7 +165,7 @@
     }
 
     return window.WJ = {
-      whiskys, opNaam, vind, collectie, proeverijen, proeverijVan, LABELS, LABEL_VAN_TAG,
+      whiskys, opNaam, vind, collectie, aankopen, proeverijen, proeverijVan, LABELS, LABEL_VAN_TAG,
       bijgewerkt: D.bijgewerkt, live: !!D.live,
       springNaar, norm, esc, slug, vergelijk, abvText, datumLang, regel, meta, plekVan, plekHtml, tagHtml, duizend, kaal, losseTags, KORT_LAND, kortLand, landTekst
     };
