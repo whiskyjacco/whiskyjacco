@@ -1,6 +1,6 @@
 // WhiskyJacco · detailpagina van één whisky (whisky.html#237). Nieuwe opzet sinds 24 december 2026, stap voor stap gekozen in
 // WJ testvoorbeeld (menu-item Notities): de naam met pijlen, het karakter, de openingszin met kleurbalkje, de achtergrond,
-// de proefnotities (Kleur, Neus, Smaak, Afdronk) en de labels. Teksten: assets/notities.js, op Nr. Zonder teksten vallen karakter
+// de proefnotities (Kleur, Neus, Smaak, Afdronk) en de labels. Teksten: tabblad Proefnotities site van de sheet, op Nr (reserve: assets/notities.js). Zonder teksten vallen karakter
 // en achtergrond weg en blijven de vier woorden van de proefnotities leeg staan (keuze Jacco: elke whisky dezelfde opzet).
 // De vorige opzet (gegevens, In het kort, merk, Sterkte, Leeftijd) staat in de geschiedenis op GitHub (91d6ae8).
 // Welke whisky: het nummer achter # in het adres; zonder (geldig) nummer de laatst geproefde.
@@ -19,7 +19,7 @@
     return { merk: (the ? naam.slice(0, naam.length - z.length) : "") + z.slice(0, m.length), rest: z.slice(m.length).trim() };
   }
 
-  const NOTITIES = window.WJ_NOTITIES || {};
+  let NOTITIES = {};   // op Nr; gevuld in start()
   const DELEN = [["Kleur", "kleur"], ["Neus", "neus"], ["Smaak", "smaak"], ["Afdronk", "afdronk"]];
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const link = w => `whisky.html#${w.nr}`;
@@ -97,7 +97,8 @@
   }
 
   function start() {
-    window.wjKlaar.then(WJ => {
+    Promise.all([window.wjKlaar, window.WJ_BRON_HULP.laadNotities()]).then(([WJ, teksten]) => {
+      NOTITIES = teksten;
       const D = maak(WJ);
       const main = document.getElementById("detail");
       const kies = () => D.perNr.get(parseInt(location.hash.slice(1), 10)) || D.laatste;

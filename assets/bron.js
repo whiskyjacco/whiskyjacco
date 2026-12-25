@@ -6,7 +6,9 @@
 window.WJ_BRON = {
   whiskys:     "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDElC_VXvOPq9Vn_ehFNUW25nifhuOU8rjClbu55OQMwTYdfP72J7u74FVa5p0j9f_Zm2AQ_B73TQ9/pub?gid=1575759990&single=true&output=csv",
   collectie:   "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDElC_VXvOPq9Vn_ehFNUW25nifhuOU8rjClbu55OQMwTYdfP72J7u74FVa5p0j9f_Zm2AQ_B73TQ9/pub?gid=877508006&single=true&output=csv",
-  proeverijen: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDElC_VXvOPq9Vn_ehFNUW25nifhuOU8rjClbu55OQMwTYdfP72J7u74FVa5p0j9f_Zm2AQ_B73TQ9/pub?gid=296156202&single=true&output=csv"
+  proeverijen: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDElC_VXvOPq9Vn_ehFNUW25nifhuOU8rjClbu55OQMwTYdfP72J7u74FVa5p0j9f_Zm2AQ_B73TQ9/pub?gid=296156202&single=true&output=csv",
+  // Tabblad "Proefnotities site": vult zichzelf uit Proefnotities, zonder Bronnen en Opmerkingen (alleen voor whisky.html)
+  notities:    "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDElC_VXvOPq9Vn_ehFNUW25nifhuOU8rjClbu55OQMwTYdfP72J7u74FVa5p0j9f_Zm2AQ_B73TQ9/pub?gid=351290622&single=true&output=csv"
 };
 
 (function () {
@@ -157,5 +159,35 @@ window.WJ_BRON = {
       .catch(fout => { console.warn("WhiskyJacco: live gegevens niet geladen, momentopname getoond.", fout); return reserve(); });
   }
 
-  window.WJ_BRON_HULP = { leesCsv, naarData, laad };
+  // Proefnotities (sinds 25 december 2026): alleen de detailpagina vraagt ze op, los van de andere gegevens, zodat een storing
+  // hier de rest niet raakt. Zelfde werkwijze: 5 minuten bewaren, daarna op de achtergrond verversen. Lukt het niet, dan de
+  // reservekopie uit notities.js. Koppeling met de whisky: het Nr.
+  const OPSLAG_NOTITIES = "wj-notities-v1";
+  function naarNotities(csv) {
+    const uit = {};
+    metKoppen(leesCsv(csv), {
+      nr: ["nr", "nummer"], naam: ["naam"], achtergrond: ["achtergrond"], kleur: ["kleur"], neus: ["neus"],
+      smaak: ["smaak"], afdronk: ["afdronk"], karakter: ["karakter"]
+    }).forEach(({ nr, ...n }) => { const g = getal(nr); if (g != null) uit[g] = n; });
+    if (!Object.keys(uit).length) throw new Error("Geen proefnotities gevonden in de sheet");
+    return uit;
+  }
+  function laadNotities() {
+    const url = (window.WJ_BRON || {}).notities, reserve = () => window.WJ_NOTITIES || {};
+    if (!url || typeof fetch !== "function") return Promise.resolve(reserve());
+    const live = () => haal(url, 4000).then(t => {
+      const data = naarNotities(t);
+      try { localStorage.setItem(OPSLAG_NOTITIES, JSON.stringify({ tijd: Date.now(), data })); } catch (e) { /* geen opslag: geen probleem */ }
+      return data;
+    });
+    let o = null;
+    try { o = JSON.parse(localStorage.getItem(OPSLAG_NOTITIES)); } catch (e) { /* niets bewaard */ }
+    if (o && o.data) {
+      if (Date.now() - o.tijd > VERS_MS) live().catch(fout => console.warn("WhiskyJacco: proefnotities verversen mislukt.", fout));
+      return Promise.resolve(o.data);
+    }
+    return live().catch(fout => { console.warn("WhiskyJacco: proefnotities niet geladen, reservekopie getoond.", fout); return reserve(); });
+  }
+
+  window.WJ_BRON_HULP = { leesCsv, naarData, laad, naarNotities, laadNotities };
 })();
