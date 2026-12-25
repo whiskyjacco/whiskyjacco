@@ -68,13 +68,23 @@
   const deNaam = x => (MET_DE.has(x) ? "de " : "") + esc(x);
   // Sterkte altijd met één cijfer achter de komma (40,0%), zoals op de rest van de site
   const abv1 = v => Number(v).toFixed(1).replace(".", ",") + "%";
-  const herkomst = w => w.land === "Schotland" && w.regio ? `${deNaam(w.regio)} in Schotland` : deNaam(w.land);
-  // Openingszin (24 oktober 2026): twee korte zinnen, weinig komma's
-  const eersteZin = w => `<b>${esc(w.toon)}</b> is een ${esc(soortWoord(w.soort, 1))} uit ${herkomst(w)}. Hij is ${opsom([
-    w.vintage ? `in ${w.vintage} gedistilleerd` : "", w.leeftijd ? `${w.leeftijd} jaar gerijpt` : "", `gebotteld op ${abv1(w.abv)}`].filter(Boolean))}.`;
+  // Herkomst met voorzetsel: een eiland krijgt "van" (Islay, de eilanden), de rest "uit"
+  const EILAND = { "Islay": "van het Schotse eiland Islay", "Islands": "van de Schotse eilanden" };
+  const herkomst = w => w.land !== "Schotland" || !w.regio ? `uit ${deNaam(w.land)}` : EILAND[w.regio] || `uit ${deNaam(w.regio)} in Schotland`;
+  // Openingszin (24 oktober 2026): korte zinnen, weinig komma's. Sinds 25 december 2026: "heeft 12 jaar gerijpt en is gebotteld op
+  // 40,0% alcohol", bij een oplage "in een gelimiteerde oplage van 1.900 flessen" en bij Diageo "verscheen in 2024 als Special
+  // Release van Diageo" (het bottelen krijgt dan een eigen zin, behalve als er verder niets te vertellen is).
+  const oplageTekst = (w, WJ) => w.oplage ? ` in een gelimiteerde oplage van ${WJ.duizend(w.oplage)} ${w.oplage === 1 ? "fles" : "flessen"}` : "";
+  function eersteZin(w, WJ) {
+    const deel = [w.vintage ? (w.leeftijd ? `is in ${w.vintage} gedistilleerd` : `is gedistilleerd in ${w.vintage}`) : "",
+      w.leeftijd ? `heeft ${w.leeftijd} jaar gerijpt` : "", w.sr ? `verscheen in ${w.sr} als Special Release van Diageo` : ""].filter(Boolean);
+    const fles = `is gebotteld op ${abv1(w.abv)} alcohol${oplageTekst(w, WJ)}`;
+    const zinnen = w.sr && deel.length > 1 ? [opsom(deel), fles] : [opsom([...deel, fles])];
+    return `<b>${esc(w.toon)}</b> is een ${esc(soortWoord(w.soort, 1))} ${herkomst(w)}. ${zinnen.map(z => `Hij ${z}.`).join(" ")}`;
+  }
 
   // Nummer klein en grijs voor de naam
-  const kern = w => `<p class="tekst balkje"><span class="klein">#${w.nr}</span> ${eersteZin(w)}</p>`;
+  const kern = (w, WJ) => `<p class="tekst balkje"><span class="klein">#${w.nr}</span> ${eersteZin(w, WJ)}</p>`;
   const alinea = (t, klas) => t ? `<p class="tekst${klas || ""}">${esc(t)}</p>` : "";
   function notities(n) {
     const leeg = !DELEN.some(([, k]) => n[k]);   // nog geen notities: alle vier de woorden blijven staan; anders valt een leeg onderdeel weg
@@ -82,7 +92,7 @@
   }
   function pagina(D, w) {
     const n = NOTITIES[w.nr] || {};
-    return `<section class="blok bovenaan">${kop(w, D)}${alinea(n.karakter, " karakter")}${kern(w)}${alinea(n.achtergrond)}</section>
+    return `<section class="blok bovenaan">${kop(w, D)}${alinea(n.karakter, " karakter")}${kern(w, D.WJ)}${alinea(n.achtergrond)}</section>
       <section class="blok"><h2 class="kleinkop"><span>Proefnotities</span></h2>${notities(n)}${w.tags.length ? `<div class="labels">${w.tags.map(t => D.WJ.tagHtml(w, t)).join("")}</div>` : ""}</section>`;
   }
 
